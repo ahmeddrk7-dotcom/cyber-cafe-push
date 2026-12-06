@@ -1,0 +1,9 @@
+{
+  "name": "cyber-cafe-bookings",
+  "private": true,
+  "description": "Cyber Cafe Bookings PWA + Web Push function (Netlify)",
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "web-push": "^3.6.7"
+  }
+}

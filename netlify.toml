@@ -1,0 +1,16 @@
+# Netlify: the app is served from public/, the push server lives in netlify/functions/
+[build]
+  publish = "public"
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  external_node_modules = ["firebase-admin", "web-push"]
+
+# the service worker must never be cached, so updates reach every device
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"

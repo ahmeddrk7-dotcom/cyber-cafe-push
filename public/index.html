@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#09111E"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Cyber Cafe Bookings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}body{background:#09111E;margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}input,select,textarea{color-scheme:dark}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel{animation:panelIn .18s ease-out}
+.opt{transition:all .2s ease-out}
+.opt:not(:disabled):hover{transform:translateY(-1px)}
+button.opt:not(:disabled):active{transform:scale(.97)}
+.glow{box-shadow:0 0 0 1px #38BDF8,0 0 18px rgba(56,189,248,.35);animation:selPop .28s cubic-bezier(.3,1.6,.5,1)}
+body{font-family:'Inter','IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;background:radial-gradient(1100px 520px at 85% -10%,rgba(37,99,235,.22),transparent 60%),radial-gradient(800px 420px at -10% 0%,rgba(56,189,248,.10),transparent 55%),#09111E;background-attachment:fixed;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+:lang(ar),[dir=rtl]{font-family:'IBM Plex Sans Arabic','Inter',system-ui,'Segoe UI',Tahoma,sans-serif;letter-spacing:0;line-height:1.65;font-feature-settings:'kern','liga'}
+[dir=rtl] h1,[dir=rtl] h3,[dir=rtl] h4,[dir=rtl] b{font-weight:700}
+.text-3xl,.text-xl,.text-2xl{font-variant-numeric:tabular-nums}
+.text-3xl{letter-spacing:-.02em}
+header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(56,189,248,.18),0 12px 32px -18px rgba(0,0,0,.8)}
+.panel{animation:tabIn .38s cubic-bezier(.2,.8,.2,1) both}
+.panel>*{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
+.panel>*:nth-child(2){animation-delay:.04s}.panel>*:nth-child(3){animation-delay:.08s}.panel>*:nth-child(4){animation-delay:.12s}.panel>*:nth-child(5){animation-delay:.16s}.panel>*:nth-child(n+6){animation-delay:.2s}
+div[class*="bg-[#132540]"][class*="rounded-xl"],div[class*="bg-[#132540]"][class*="rounded-2xl"]{background-image:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0));box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 8px 22px -14px rgba(0,0,0,.7);transition:transform .22s ease-out,border-color .22s ease-out,box-shadow .22s ease-out}
+div[class*="bg-[#132540]"][class*="rounded-xl"]:hover,div[class*="bg-[#132540]"][class*="rounded-2xl"]:hover{transform:translateY(-2px);border-color:rgba(56,189,248,.45);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 14px 30px -14px rgba(37,99,235,.45)}
+button,label,select,input{transition:background-color .2s,border-color .2s,color .2s,box-shadow .2s,transform .15s}
+button:not(:disabled):active{transform:scale(.96)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(56,189,248,.18)}
+button[class*="bg-[#2563EB]"]:not(.glow){background-image:linear-gradient(135deg,#2563EB,#3B82F6);box-shadow:0 6px 16px -6px rgba(37,99,235,.7)}
+button[class*="bg-[#2563EB]"]:not(:disabled):hover{box-shadow:0 8px 22px -6px rgba(56,189,248,.6);filter:brightness(1.08)}
+span[class*="rounded-full"],span[class*="border"][class*="text-"]{font-weight:600;letter-spacing:.01em}
+.animate-pulse.animate-pulse{animation:softPulse 1.4s ease-in-out infinite}
+.fixed.inset-0{animation:fadeIn .2s ease-out both;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fixed.inset-0>div{animation:modalIn .3s cubic-bezier(.2,.9,.3,1.15) both;box-shadow:0 30px 80px -20px rgba(0,0,0,.85),0 0 0 1px rgba(56,189,248,.18)}
+.fixed.bottom-24>div,.fixed.bottom-5{animation:slideUp .3s cubic-bezier(.2,.9,.3,1.15) both}
+*{scrollbar-width:thin;scrollbar-color:#1E3A5F transparent}
+@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes selPop{0%{transform:scale(.88)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes softPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(251,191,36,.45)}50%{opacity:.72;box-shadow:0 0 0 6px rgba(251,191,36,0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}div[class*="bg-[#132540]"]:hover{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}.opt{transition:none}.opt:not(:disabled):hover,button.opt:not(:disabled):active{transform:none}}
+
+:root{--sp:cubic-bezier(.34,1.45,.64,1)}
+.glow{box-shadow:0 0 0 1px rgba(125,200,240,.75),0 0 14px rgba(56,189,248,.16)!important;animation:selPop .32s var(--sp)}
+@keyframes selPop{0%{transform:scale(.94)}100%{transform:scale(1)}}
+@keyframes softPulse{0%,100%{opacity:1}50%{opacity:.78}}
+.animate-pulse.animate-pulse{animation:softPulse 2.8s ease-in-out infinite}
+.opt{transition:transform .22s var(--sp),background-color .45s ease,border-color .45s ease,color .45s ease,box-shadow .45s ease,opacity .45s ease}
+button:not(:disabled):active{transform:scale(.95);transition-duration:.08s}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.card-in{animation:cardIn .45s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes cardOut{to{opacity:0;transform:scale(.95) translateY(8px)}}
+.leaving{animation:cardOut .26s ease-in forwards;pointer-events:none}
+@keyframes bump{0%{transform:scale(1.12);opacity:.6}100%{transform:none;opacity:1}}
+.bump{display:inline-block;animation:bump .5s var(--sp)}
+@keyframes pop{from{transform:scale(.85);opacity:.4}}
+.pop{animation:pop .38s var(--sp)}
+[data-st]::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:#475569;transition:background-color .5s ease}
+[data-st=pending]::before{background:#d9a84a}[data-st=done]::before{background:#5fbf9b}[data-st=cancelled]::before{background:#c9707f}
+.live-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(100,116,139,0);transition:background-color .7s ease}
+[data-live=busy]::before{background:rgba(45,212,191,.10)}[data-live=soon]::before{background:rgba(217,168,74,.09)}
+.live-card>*,[data-st]>*{position:relative}
+.live-row{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;color:#94a3b8;transition:color .5s}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#64748b;transition:background-color .6s,box-shadow .6s}
+[data-live=busy] .live-dot{background:#2dd4bf;box-shadow:0 0 0 3px rgba(45,212,191,.18);animation:softPulse 3s ease-in-out infinite}
+[data-live=busy] .live-row{color:#99f6e4}
+[data-live=soon] .live-dot{background:#d9a84a;box-shadow:0 0 0 3px rgba(217,168,74,.16)}[data-live=soon] .live-row{color:#fcd89a}
+[data-live=free] .live-dot{background:#5fbf9b}
+@keyframes toastIn{from{opacity:0;transform:translateY(-10px) scale(.96)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-8px) scale(.96)}}
+.toast{animation:toastIn .34s var(--sp) backwards}.toast.out{animation:toastOut .28s ease-in forwards}
+.burger{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.burger span{display:block;height:2px;width:18px;border-radius:2px;background:currentColor;transition:width .3s var(--sp)}.burger span:nth-child(2){width:12px}.burger:hover span:nth-child(2){width:18px}.burger:hover span:nth-child(3){width:8px}
+.drawer-wrap{position:fixed;inset:0;z-index:55;visibility:hidden;transition:visibility 0s .35s}.drawer-wrap.open{visibility:visible;transition-delay:0s}
+.drawer-bg{position:absolute;inset:0;background:rgba(3,8,16,.6);backdrop-filter:blur(4px);opacity:0;transition:opacity .35s ease}.open .drawer-bg{opacity:1}
+.drawer{position:absolute;top:0;bottom:0;inset-inline-start:0;width:290px;max-width:85vw;padding:16px;background:#0F1D32;border-inline-end:1px solid #1E3A5F;box-shadow:20px 0 50px -20px rgba(0,0,0,.7);transform:translateX(-104%);transition:transform .36s cubic-bezier(.2,.8,.2,1)}[dir=rtl] .drawer{transform:translateX(104%)}.open .drawer{transform:none}
+.drawer-item{opacity:0;transform:translateX(-14px);transition:opacity .4s ease,transform .4s var(--sp),background-color .3s,border-color .3s}[dir=rtl] .drawer-item{transform:translateX(14px)}.open .drawer-item{opacity:1;transform:none}
+@keyframes grow{from{width:0}}.bar{animation:grow .7s cubic-bezier(.2,.8,.2,1)}
+span[class*="rounded-md"][class*="border"],span[class*="rounded-full"]{transition:background-color .5s,border-color .5s,color .5s}
+button[class*="bg-[#2563EB]"]:not(:disabled):hover{box-shadow:0 8px 20px -8px rgba(56,189,248,.35)}
+button:disabled{opacity:.4;cursor:not-allowed}
+/* Mobile zoom / viewport stability */
+html,body{touch-action:manipulation;overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,select,summary,label,[role="button"],input[type="checkbox"],input[type="radio"],input[type="submit"],input[type="button"]{touch-action:manipulation}
+input,select,textarea{touch-action:manipulation}
+html body .min-h-screen{min-height:100vh;min-height:100dvh}
+html body .h-screen{height:100vh;height:100dvh}
+html body .max-h-\[92vh\]{max-height:92vh;max-height:92dvh}
+/* image attachments: lightbox */
+.lb-img{display:block;max-width:94vw;max-height:84vh;max-height:84dvh;object-fit:contain;border-radius:12px}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:768px){
+input,select,textarea,html body input.text-sm,html body input.text-xs,html body select.text-sm,html body select.text-xs,html body textarea.text-sm,html body textarea.text-xs{font-size:16px !important}
+}
+</style>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+</head>
+<body><div id="root"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+/* Firebase config: edit the initializeApp({...}) line below to change project. Firebase Realtime Database backend. Implements window.cafeApi / window.cafeStore (same contract the Electron main process had).
+   Data (Firebase Auth login; profiles keyed by auth uid): users/{uid} (incl. spaces:{room,sec,eco,cin,tbl} = operator space permissions; missing = all spaces), bookings may carry imgs:[compressed JPEG data URLs], workspaces/{section} = {bookings:[...], rev, savedAt}, settings/rates, prefs/{name}/settings, sections/{name} */
+(function(){
+if(window.cafeApi||!window.firebase)return;
+const CFG={apiKey:"AIzaSyDOmTPgIFcrI6qF9qsCTag464UE4YFCOlw",authDomain:"cyber-cafe-bookings-9545e.firebaseapp.com",databaseURL:"https://cyber-cafe-bookings-9545e-default-rtdb.firebaseio.com",projectId:"cyber-cafe-bookings-9545e",storageBucket:"cyber-cafe-bookings-9545e.firebasestorage.app",messagingSenderId:"978297237772",appId:"1:978297237772:web:14cf9ba20cf4b4cf8c5929",measurementId:"G-KDRDVCNGKQ"};firebase.initializeApp(CFG);
+const db=firebase.database(),R=p=>p?db.ref(p):db.ref();
+function sha256(ascii){
+ var rr=function(v,a){return(v>>>a)|(v<<(32-a))},mp=Math.pow,mw=mp(2,32),L='length',i,j,res='',words=[],bl=ascii[L]*8,hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[],pc=k[L],comp={};
+ for(var c=2;pc<64;c++){if(!comp[c]){for(i=0;i<313;i+=c)comp[i]=c;hash[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0}}
+ ascii+='\x80';while(ascii[L]%64-56)ascii+='\x00';
+ for(i=0;i<ascii[L];i++){j=ascii.charCodeAt(i);if(j>>8)return;words[i>>2]|=j<<((3-i)%4)*8}
+ words[words[L]]=((bl/mw)|0);words[words[L]]=bl;
+ for(j=0;j<words[L];){var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);
+  for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+   var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+   var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+   hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0}
+  for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0}
+ for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=((b<16)?0:'')+b.toString(16)}
+ return res}
+const hp=(salt,pw)=>sha256(unescape(encodeURIComponent(salt+':'+pw)));
+const rnd=()=>{try{return Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return Math.random().toString(36).slice(2)+Date.now().toString(36)}};
+const cj=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v);
+const cl=b=>JSON.parse(JSON.stringify(b,(k,v)=>Array.isArray(v)&&!v.length?undefined:v));
+const PK=['canAdd','canComplete','canCancel','canDelete','canViewFinancials'],okN=s=>/^[a-zA-Z0-9_-]{2,24}$/.test(s||'');
+const np=u=>Object.fromEntries(PK.map(k=>[k,u.role==='admin'||!!(u.permissions||{})[k]]));
+const KINDS=['room','sec','eco','cin','tbl'],kOf=id=>({r:'room',s:'sec',e:'eco',c:'cin',t:'tbl'})[String(id||'')[0]];
+/* space permissions: admin = all; missing/legacy metadata = all (nobody is locked out); stored as {room,sec,eco,cin,tbl:boolean} so "false" survives Firebase */
+const ns=u=>{if(u.role==='admin')return KINDS.slice();const v=u.spaces;if(v==null||typeof v!=='object')return KINDS.slice();const a=Object.values(v);if(!a.length)return KINDS.slice();if(a.every(x=>typeof x==='string'))return KINDS.filter(k=>a.includes(k));return KINDS.filter(k=>v[k]===true)};
+const spObj=a=>Object.fromEntries(KINDS.map(k=>[k,a.includes(k)])),spOk=a=>Array.isArray(a)&&a.some(k=>KINDS.includes(k));
+const rec=(k,v)=>{const r=v.role||'operator';return{username:k,role:r,section:v.section||'main',permissions:np(v),spaces:ns({role:r,spaces:v.spaces}),h:v.h}};
+const pub=u=>({username:u.username,role:u.role,section:u.section,permissions:u.permissions,spaces:u.spaces,uid:u.uid});
+const usersOf=s=>Object.entries(s.val()||{}).filter(([k,v])=>v&&v.uid).map(([k,v])=>pub({...rec(v.username||k,v),uid:v.uid})).sort((a,b)=>(a.role==='admin'?0:1)-(b.role==='admin'?0:1)||a.username.localeCompare(b.username));
+let S=null;const adm=()=>S&&S.role==='admin';
+/* ---- Firebase Authentication: username -> private alias e-mail via loginIndex/<hash(username)>; profile at users/<uid> ---- */
+const AU=firebase.auth();
+const IDX=n=>hp('idx',String(n).trim().toLowerCase()),aliasOf=()=>'u'+rnd()+'@cafe-bookings.app';
+const authReady=new Promise(res=>{const o=AU.onAuthStateChanged(()=>{o();res()})});
+const fromP=(uid,v)=>pub({...rec(v.username||'',v),uid});
+/* creates a login for ANOTHER person without signing the admin out (secondary app instance) */
+async function mk(email,pw){const a=firebase.apps.find(x=>x.name==='sec')||firebase.initializeApp(CFG,'sec'),A=firebase.auth(a);try{const c=await A.createUserWithEmailAndPassword(email,pw);return c.user.uid}finally{try{await A.signOut()}catch(e){}}}
+const seedP=Promise.resolve();
+
+/* ---- own-session watcher: permission/section changes apply live, deleted or reset account signs out ---- */
+const sessCbs=new Set();let offSelf=null;
+function watchSelf(){offSelf&&offSelf();const r=R('users/'+S.uid),f=r.on('value',s=>{if(!S)return;
+ if(!s.exists()){drop();AU.signOut().catch(()=>{});sessCbs.forEach(c=>c(null));return}
+ const u=fromP(S.uid,s.val());if(cj(u)===cj(pub(S)))return;S={...u};sessCbs.forEach(c=>c(pub(S)))});offSelf=()=>r.off('value',f)}
+function drop(){stopSync();offSelf&&offSelf();offSelf=null;S=null}
+
+/* ---- workspace sync: workspaces/<section> = {app, version, savedAt, rev, bookings:[full array]} ---- */
+let sync=null,BASE=[],SERVER=[],DELIV=[],RATES=null,pt=null,pl='';const chg=new Set();
+const arr=x=>Array.isArray(x)?x:(x&&typeof x==='object'?Object.values(x):[]);
+const wl=v=>arr(v&&v.bookings).filter(b=>b&&typeof b==='object'&&b.id!=null);
+const CKK=s=>'cafe_fb_cache_'+s;
+/* three-way merge by booking id: keeps remote changes, applies only what this client changed (base->next); never empties the list */
+const mergeIn=(cur,base,next)=>{const bm=new Map(base.map(b=>[b.id,cj(b)])),nm=new Map(next.map(b=>[b.id,b])),out=new Map(cur.map(b=>[b.id,b]));for(const[id,n]of nm){if(bm.get(id)!==cj(n))out.set(id,n)}for(const id of bm.keys())if(!nm.has(id))out.delete(id);return[...out.values()]};
+const core=b=>{const{status,deleted,deletedAt,...r}=b;return cj(r)};
+const chk=(o,n,p,ks)=>{const om=new Map(o.map(b=>[b.id,b])),nm=new Map(n.map(b=>[b.id,b])),al=x=>!ks||!kOf(x&&x.space)||ks.includes(kOf(x.space));for(const[id,b]of nm)if(!al(b)&&(!om.has(id)||cj(om.get(id))!==cj(b)))return 'space';for(const[id,a]of om)if(!al(a)&&(!nm.has(id)||cj(nm.get(id))!==cj(a)))return 'space';for(const id of nm.keys())if(!om.has(id)&&!p.canAdd)return 'canAdd';for(const[id,a]of om){const b=nm.get(id);if(!b){if(!p.canDelete)return 'canDelete';continue}if(!a.deleted&&b.deleted&&!p.canDelete)return 'canDelete';if(a.status!==b.status){if(b.status==='done'&&!p.canComplete)return 'canComplete';if(b.status==='cancelled'&&!p.canCancel)return 'canCancel';if(b.status==='pending'&&!(p.canComplete||p.canCancel))return 'canComplete'}if(core(a)!==core(b)&&!(p.canAdd||p.canComplete))return 'canAdd'}return null};
+/* what the screen currently shows (incl. edits not yet saved) */
+const latest=()=>{const s=window.__lastSnap;return s&&Array.isArray(s.bookings)?s.bookings.map(cl):BASE};
+/* remote change arrived: re-apply this client's unsaved edits on top, push to the UI only if it differs from what is shown */
+const push=prev=>{if(!chg.size)return;const lt=latest(),m=mergeIn(SERVER,prev,lt);if(cj(m)!==cj(lt))chg.forEach(c=>c({bookings:m}))};
+function stopSync(){if(sync)sync.offs.forEach(f=>f());sync=null;BASE=[];SERVER=[];DELIV=[];RATES=null}
+function startSync(){const fin=!!S.permissions.canViewFinancials;
+ if(sync&&sync.sec===S.section&&sync.fin===fin)return sync.first;
+ stopSync();const o=sync={sec:S.section,fin,offs:[]};
+ o.first=new Promise(res=>{let got=false,gotR=!fin;const ok=()=>{if(got&&gotR)res()};
+  const r=R('workspaces/'+o.sec),f=r.on('value',s=>{if(sync!==o)return;const l=wl(s.val()),prev=BASE;SERVER=BASE=l;try{localStorage.setItem(CKK(o.sec),JSON.stringify(l))}catch(e){}
+   if(!got){got=true;DELIV=l;ok();return}push(prev)},()=>{got=true;ok()});
+  o.offs.push(()=>r.off('value',f));
+  if(fin){const q=R('settings/rates'),g=q.on('value',s=>{if(sync!==o)return;const v=s.val();if(!gotR){gotR=true;RATES=v;ok();return}if(v&&cj(v)!==cj(RATES)){RATES=v;chg.forEach(c=>c({rates:v}))}},()=>{gotR=true;ok()});o.offs.push(()=>q.off('value',g))}
+  /* offline fallback: use the local cache until Firebase answers */
+  setTimeout(()=>{if(!got){try{SERVER=BASE=DELIV=JSON.parse(localStorage.getItem(CKK(o.sec))||'[]')}catch(e){}}got=gotR=true;res()},3500)});
+ return o.first}
+function plan(sn){const next=sn.bookings.map(cl);
+ if(S.role!=='admin'){const bad=chk(BASE,next,S.permissions,S.spaces);if(bad)return{bad}}
+ return{next}}
+/* writes the FULL merged bookings array to workspaces/<section>/bookings (plus rev/savedAt) in one atomic transaction */
+async function write(sn,next){const sec=S.section,base=BASE;
+ if(S.role==='admin'&&sn.rates&&cj(sn.rates)!==cj(RATES)){RATES=sn.rates;await R('settings/rates').set(sn.rates)}
+ if(cj(base)===cj(next))return;
+ const r=await R('workspaces/'+sec).transaction(c=>{c=c&&typeof c==='object'?c:{};return{...c,app:'cybercafe',version:2,savedAt:Date.now(),rev:(c.rev||0)+1,bookings:mergeIn(wl(c),base,next)}},undefined,false);
+ if(!r.committed)throw new Error('not committed');announce(base,next)}
+function prefs(sn){const j=cj(sn.settings||null);if(j===pl)return;clearTimeout(pt);pt=setTimeout(()=>{if(!S)return;pl=j;R('prefs/'+S.uid+'/settings').set(JSON.parse(j)).catch(()=>{})},2000)}
+
+/* ---- Web Push (notifications while the app is closed): talks to netlify/functions/push.js ---- */
+const PUSH_FN='/.netlify/functions/push';let MYEP=null;
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const u8b64u=buf=>{try{return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){return ''}};
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol!=='file:';
+async function swReady(){if(!pushOK())return null;try{await navigator.serviceWorker.register('sw.js')}catch(e){return null}const r=await Promise.race([navigator.serviceWorker.ready,new Promise(res=>setTimeout(()=>res(null),5000))]);return r&&r.pushManager?r:null}
+async function pcall(body,keep){const u=AU.currentUser;if(!u)throw Object.assign(new Error('auth'),{code:'auth'});const tk=await u.getIdToken();const r=await fetch(PUSH_FN,{method:'POST',keepalive:!!keep,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error('push'),{code:(j&&j.error)||(r.status===404?'noserver':'http')});return j}
+window.cafePush={
+ /* 'on' | 'off' | 'unsupported' */
+ status:async()=>{if(!pushOK())return 'unsupported';const reg=await swReady();if(!reg)return 'unsupported';if(Notification.permission!=='granted')return 'off';const sb=await reg.pushManager.getSubscription();MYEP=sb?sb.endpoint:null;return sb&&S?'on':'off'},
+ /* 'on' | 'off' (no permission) | 'unsupported' | 'noserver' (function or Firebase key missing) | 'error' */
+ subscribe:async()=>{try{if(!pushOK())return 'unsupported';if(Notification.permission!=='granted')return 'off';const reg=await swReady();if(!reg)return 'unsupported';
+   let key='';try{const r=await fetch(PUSH_FN+'?op=key',{cache:'no-store'});const j=await r.json();key=r.ok&&j&&j.publicKey||''}catch(e){}if(!key)return 'noserver';
+   let sb=await reg.pushManager.getSubscription();if(sb){const cur=sb.options&&sb.options.applicationServerKey;if(cur&&u8b64u(cur)!==key){try{await sb.unsubscribe()}catch(e){}sb=null}}
+   if(!sb)sb=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
+   await pcall({op:'subscribe',sub:sb.toJSON()});MYEP=sb.endpoint;return 'on'}catch(e){return e&&e.code==='noserver'?'noserver':'error'}},
+ test:()=>pcall({op:'test'}),
+ endpoint:()=>MYEP};
+/* tells the server about bookings this device just added; it pushes them to every other permitted device */
+const announce=(base,next)=>{try{const bm=new Set(base.map(b=>b.id)),ids=next.filter(b=>b&&!bm.has(b.id)&&b.status==='pending'&&!b.deleted&&!b.h).map(b=>b.id);if(ids.length)pcall({op:'notify',ids:ids.slice(0,20),exclude:MYEP},true).catch(()=>{})}catch(e){}};
+
+const byName=(all,n)=>Object.entries(all||{}).find(([k,v])=>v&&v.uid&&String(v.username).toLowerCase()===String(n).trim().toLowerCase());
+window.cafeApi={
+ needSetup:async()=>{try{return !(await R('adminExists').once('value')).exists()}catch(e){return false}},
+ /* one-time: creates the first admin (rules allow this only while adminExists is missing) */
+ setup:async({username,password})=>{const n=String(username||'').trim(),pw=String(password||'');if(!okN(n))return{success:false,code:'badName'};if(pw.length<6)return{success:false,code:'shortPw'};
+  try{if((await R('adminExists').once('value')).exists())return{success:false,code:'forbidden'}}catch(e){return{success:false,code:'forbidden'}}
+  const em=aliasOf();let c;try{c=await AU.createUserWithEmailAndPassword(em,pw)}catch(e){return{success:false,code:'authErr'}}
+  const uid=c.user.uid,pr={uid,username:n,role:'admin',section:'main'};
+  try{await R().update({['users/'+uid]:pr,['loginIndex/'+IDX(n)]:em,adminExists:true})}catch(e){try{await c.user.delete()}catch(e2){}return{success:false,code:'forbidden'}}
+  drop();S=fromP(uid,pr);watchSelf();return{success:true,user:pub(S)}},
+ login:async({username,password})=>{try{const n=String(username||'').trim(),pw=String(password||'');if(!okN(n))return{success:false};
+  const em=(await R('loginIndex/'+IDX(n)).once('value')).val();if(!em)return{success:false};
+  let c;try{c=await AU.signInWithEmailAndPassword(em,pw)}catch(e){return{success:false}}
+  const s=await R('users/'+c.user.uid).once('value');if(!s.exists()){await AU.signOut();return{success:false}}
+  drop();S=fromP(c.user.uid,s.val());watchSelf();return{success:true,user:pub(S)}}
+  catch(e){return{success:false,message:'تعذر الوصول لقاعدة البيانات / Database error: '+((e&&(e.code||e.message))||e)}}},
+ logout:async()=>{if(MYEP){try{await pcall({op:'unsubscribe',endpoint:MYEP})}catch(e){}}drop();try{await AU.signOut()}catch(e){}return{success:true}},
+ session:async()=>{if(S)return pub(S);await authReady;const u=AU.currentUser;if(!u)return null;let s;try{s=await R('users/'+u.uid).once('value')}catch(e){return null}
+  if(!s.exists()){try{await AU.signOut()}catch(e){}return null}S=fromP(u.uid,s.val());watchSelf();return pub(S)},
+ onSession:cb=>{sessCbs.add(cb);return()=>sessCbs.delete(cb)},
+ setSection:async s=>{if(!adm())return{success:false,code:'forbidden'};const n=String(s||'').trim();if(!okN(n))return{success:false,code:'badSection'};
+  S={...S,section:n};await R().update({['users/'+S.uid+'/section']:n,['sections/'+n]:true});return{success:true,user:pub(S)}},
+ listSections:async()=>{if(!adm())return[];const[a,b]=await Promise.all([R('sections').once('value'),R('users').once('value')]);const st=new Set([S.section]);Object.keys(a.val()||{}).forEach(k=>st.add(k));Object.values(b.val()||{}).forEach(u=>u&&u.uid&&u.section&&st.add(u.section));return[...st].sort()},
+ getUsers:async()=>adm()?usersOf(await R('users').once('value')):[],
+ onUsers:cb=>{if(!adm())return()=>{};const r=R('users'),f=r.on('value',s=>cb(usersOf(s)));return()=>r.off('value',f)},
+ saveUser:async d=>{if(!adm())return{success:false,code:'forbidden'};const name=String(d.username||'').trim();if(!okN(name))return{success:false,code:'badName'};
+  const pw=d.password!=null&&d.password!==''?String(d.password):null,sc=x=>String(x).trim()||'main',w={};
+  if(pw!==null&&pw.length<6)return{success:false,code:'shortPw'};
+  const sp=d.spaces===undefined?null:d.spaces;if(sp!==null&&!spOk(sp))return{success:false,code:'noSpaces'};
+  const ent=byName((await R('users').once('value')).val(),name);
+  if(!ent){if(!pw)return{success:false,code:'shortPw'};const sec=sc(d.section||'');if(!okN(sec))return{success:false,code:'secTaken'};
+   if((await R('loginIndex/'+IDX(name)).once('value')).exists())return{success:false,code:'nameTaken'};
+   const em=aliasOf();let uid;try{uid=await mk(em,pw)}catch(e){return{success:false,code:'authErr'}}
+   w['users/'+uid]={uid,username:name,role:'operator',section:sec,permissions:np({role:'operator',permissions:d.permissions||{canAdd:true,canComplete:true,canCancel:true}}),spaces:spObj(sp||KINDS)};w['loginIndex/'+IDX(name)]=em;w['sections/'+sec]=true}
+  else{const[uid,v]=ent,pr={...v};
+   if(v.role!=='admin'){if(d.section!==undefined){const sec=sc(d.section);if(!okN(sec))return{success:false,code:'secTaken'};pr.section=sec;w['sections/'+sec]=true}
+    if(d.permissions)pr.permissions=np({role:'operator',permissions:d.permissions});if(sp)pr.spaces=spObj(sp)}
+   let id=uid;
+   /* a client cannot change someone else's password, so a reset issues a fresh login and moves the profile to it */
+   if(pw!==null){const em=aliasOf();try{id=await mk(em,pw)}catch(e){return{success:false,code:'authErr'}}pr.uid=id;w['users/'+uid]=null;w['prefs/'+uid]=null;w['loginIndex/'+IDX(v.username)]=em}
+   w['users/'+id]=pr}
+  if(Object.keys(w).length)await R().update(w);return{success:true}},
+ deleteUser:async n=>{if(!adm())return{success:false,code:'forbidden'};const ent=byName((await R('users').once('value')).val(),n);if(!ent)return{success:false,code:'noDelAdmin'};const[uid,v]=ent;if(v.role==='admin'||uid===S.uid)return{success:false,code:'noDelAdmin'};
+  await R().update({['users/'+uid]:null,['prefs/'+uid]:null,['loginIndex/'+IDX(v.username)]:null});return{success:true}}};
+
+window.cafeStore={mock:false,
+ load:async()=>{if(!S)return{ok:false,error:'auth'};await startSync();let ps=null;try{ps=(await R('prefs/'+S.uid+'/settings').once('value')).val()}catch(e){}pl=cj(ps||null);DELIV=BASE;
+  const o={app:'cybercafe',version:2,savedAt:Date.now(),bookings:BASE};if(S.permissions.canViewFinancials&&RATES)o.rates=RATES;if(ps)o.settings=ps;return{ok:true,data:o}},
+ save:async sn=>{if(!S||!sn||!Array.isArray(sn.bookings))return{ok:false,error:'auth'};prefs(sn);const x=plan(sn);
+  if(x.bad)return{ok:false,error:'forbidden:'+x.bad,bookings:BASE};
+  try{await write(sn,x.next);return{ok:true}}catch(e){return{ok:false,error:'write:'+(e&&(e.code||e.message))}}},
+ saveSync:sn=>{try{if(!S||!sn||!Array.isArray(sn.bookings))return false;const x=plan(sn);if(x.bad)return false;write(sn,x.next).catch(()=>{});return true}catch(e){return false}},
+ onFlush:()=>()=>{},flushDone:()=>{},
+ onChanged:cb=>{chg.add(cb);setTimeout(()=>push(DELIV),0);return()=>chg.delete(cb)}};
+})();
+</script>
+<script type="text/babel">
+const {useState,useEffect,useMemo,useRef}=React;
+const P={bell:"M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9 M13.7 21a2 2 0 01-3.4 0",plus:"M12 5v14M5 12h14",search:"M11 3a8 8 0 100 16 8 8 0 000-16z M21 21l-4.3-4.3",check:"M20 6L9 17l-5-5",x:"M18 6L6 18M6 6l12 12",clock:"M12 3a9 9 0 100 18 9 9 0 000-18z M12 7v5l3 2",trash:"M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14",edit:"M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z",phone:"M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z",copy:"M9 9h11v11H9z M5 15V5h10",globe:"M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18",monitor:"M3 4h18v12H3z M8 20h8 M12 16v4",door:"M5 21V4h10v17 M3 21h18 M12 12h.01",grid:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",reset:"M3 12a9 9 0 109-9 9 9 0 00-6.7 3L3 8 M3 3v5h5",user:"M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2 M12 3a4 4 0 100 8 4 4 0 000-8z",gear:"M12 15a3 3 0 100-6 3 3 0 000 6z M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z",down:"M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4 M7 10l5 5 5-5 M12 15V3",up:"M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4 M17 8l-5-5-5 5 M12 3v12",cal:"M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4",list:"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",chev:"M9 6l6 6-6 6",table:"M3 9h18 M3 9l2-4h14l2 4 M6 9v11 M18 9v11 M6 14h12",image:"M3 5h18v14H3z M8.5 11a1.5 1.5 0 100-3 1.5 1.5 0 000 3z M21 15l-5-5L5 19",camera:"M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z M12 17a4 4 0 100-8 4 4 0 000 8z"};
+const I=({n,s=16})=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><path d={P[n]}/></svg>;
+
+const SPACES=[
+ {id:'r1',k:'room',en:'Alpha Room',ar:'غرفة ألفا'},{id:'r2',k:'room',en:'Beta Room',ar:'غرفة بيتا'},{id:'r3',k:'room',en:'Gamma Room',ar:'غرفة غاما'},{id:'r4',k:'room',en:'Sigma Room',ar:'غرفة سيكما'},{id:'r5',k:'room',en:'Delta Room',ar:'غرفة دلتا'},{id:'r6',k:'room',en:'Zeta Room',ar:'غرفة زيتا'},
+ {id:'s1',k:'sec',en:'Section 1 - VIP',ar:'سكشن 1 - VIP'},{id:'s2',k:'sec',en:'Section 2 - VIP',ar:'سكشن 2 - VIP'},{id:'s3',k:'sec',en:'Section 3 - VIP',ar:'سكشن 3 - VIP'},{id:'e1',k:'eco',en:'Eco PCs',ar:'حاسبات عادي / Eco'},
+ {id:'c1',k:'cin',en:'Cinema',ar:'السينما'},{id:'t1',k:'tbl',en:'Tables',ar:'طاولات'}];
+const TBLN=45; /* Tables: Table 1 … Table 45, free (no price) and untimed */
+const SPD=SPACES.filter(x=>x.k!=='cin'&&x.k!=='tbl');
+const SPALL=SPACES;
+const T={
+ en:{setupTitle:'First-time setup',setupBtn:'Create admin account',setupHint:'No admin exists yet. Choose the admin username and a password (min 6 characters).',err_authErr:'Could not create the login (password min 6, and Email/Password sign-in must be enabled in Firebase)',err_nameTaken:'This username already exists',spHead:'Allowed spaces',spHint:'The operator only sees and manages the selected categories. Admins always have full access.',err_noSpaces:'Select at least one space category',noSpaces:'No space categories are assigned to your account. Ask an admin.',nHead:'Booking notifications',nHint:'Get a device alert and a sound when another user adds a booking.',nEnable:'Enable notifications',nTest:'Send test alert',nOn:'Notifications are on.',nDenied:'Notifications are blocked. Allow them in your browser or site settings.',nUnsup:'This browser does not support system notifications (on iPhone, add the app to the Home Screen first).',nTitle:'وصلك حجز جديد، شوفه / New booking received, check it out!',nBody:'New booking added: ',nMany:'{n} حجوزات جديدة / {n} new bookings',nTestBody:'الإشعارات تعمل / Notifications are working.',pOn:'Background notifications are on: new bookings alert this device even when the app is closed.',pOff:'Background notifications are off on this device.',pEnable:'Enable background notifications',pTest:'Test with the app closed',pTestSent:'Close or minimize the app now. The test alert arrives in about 5 seconds.',pTestFail:'The test could not be sent.',pNoServer:'The notification server is not set up yet (Netlify function + Firebase key). Until then, alerts only arrive while the app is open.',pUnsup:'This browser cannot receive notifications while the app is closed. On iPhone/iPad: add the app to the Home Screen and open it from there (iOS 16.4 or newer).',pErr:'Could not enable background notifications. Try again.',title:'Cyber Cafe Bookings',sub:'Reservation management',overview:'Overview',rooms:'Rooms',sections:'VIP Sections',newB:'New booking',editB:'Edit booking',search:'Search name or phone…',all:'All',pending:'Pending',done:'Completed',cancelled:'Cancelled',total:'Total',name:'Customer name',phone:'Phone number',space:'Room / Section',start:'Start',end:'End',dur:'Duration',type:'Client type',req:'Client request / details',date:'Date',regular:'Regular',vip:'VIP',group:'Group',save:'Save',cancel:'Close',del:'Delete',copy:'Copy',copied:'Copied',reset:'Reset demo data',confirmReset:'Reset all data to demo samples?',confirmDel:'Delete this booking? It stays in the Bookings Log marked as deleted.',none:'No bookings found',bookings:'bookings',active:'Active',allDates:'All dates',summary:'Booking summary',conflict:'This space is already booked in that time range.',invalid:'Enter name, phone, a valid time range, and at least one PC for Eco / VIP sections.',pickSpace:'Select a room or section to view its schedule',roomsHint:'Private & group rooms',secHint:'PC gaming areas',h:'h',m:'m',now:'Now',eco:'Eco PCs',cinema:'Cinema',cinHint:'Private cinema screening room',tables:'Tables',table:'Table',time:'Time',tblHint:'45 tables · free of charge, no timer · completed bookings move to the Bookings Log',notes:'Notes',images:'Images',addImg:'Add',camera:'Camera',imgHint:'Receipts, IDs or notes. Photos are compressed and saved with the booking (max {n}).',imgErr:'Could not read one of the images. Use a JPG, PNG or WebP photo.',imgMax:'Maximum {n} images per booking.',imgBusy:'Processing…',imgRemove:'Remove image',imgOpen:'Tap to enlarge',invalidTbl:'Enter the customer name, date, time and pick at least one table.',tblFree:'No charge',pc:'PC station',cost:'Cost',paid:'Paid',unpaid:'Unpaid',payment:'Payment',rates:'Hourly rates',unpaidTotal:'Unpaid total',iqd:'IQD',ecoHint:'32 standard PCs',perHr:'per hour',free:'Free',pcs:'PC stations',selectAll:'Select all',clear:'Clear',selected:'items selected',markDone:'Mark selected as Completed',delSel:'Delete selected',confirmBulk:'Delete {n} selected bookings? They stay in the Bookings Log marked as deleted.',rateNote:'Rooms: per room per hour. VIP sections and Eco: per PC per hour. Cinema: per hour. Tables: free, no timer.',timeEnded:'Time Ended',endingSoon:'Ending soon',paidTotal:'Paid total',conflictTitle:'Time conflict with existing booking(s)',override:'Confirm booking anyway (override)',overrideNeeded:'Conflict found: adjust the time or station, or tick the override box to save anyway.',conflictHint:'Change the time or station above to resolve it.',plus30:'+30m',plus60:'+1h',extend:'Extend',extendConflict:'Extending overlaps another booking:',extendAnyway:'Extend anyway',settings:'Settings',timerAlerts:'Timer & alerts',warnMin:'Low-time warning (minutes before end)',soundAlert:'Audio alert (beep) when time is low or ended',visualAlert:'Visual alerts (amber warning, pulsing Time Ended badge)',display:'Display',compactView:'Compact booking cards',backup:'Backup & restore',exportB:'Export backup (JSON)',importB:'Import / restore backup',clearAll:'Clear all data',confirmImport:'Restore backup with {n} bookings? This replaces ALL current bookings, rates and settings.',importOk:'Restore',confirmClear:'Delete ALL bookings and restore default rates and settings? This cannot be undone. Export a backup first.',exported:'Backup ready.',menu:'Menu',board:'Bookings Board',log:'Bookings Log',fin:'Financial Calendar',allRooms:'All Rooms',amount:'Amount',counted:'completed',noDay:'No bookings on this day',byRoom:'Revenue by room',dayRev:'Day revenue',monthRev:'Month revenue',logHint:'All recorded bookings, newest first',finHint:'Revenue counts completed bookings only (including ones deleted afterwards)',tSaved:'Booking saved',tDeleted:'Booking deleted',deleted:'Deleted',searchLog:'Search name, phone, room, status or date…',delLogSel:'Delete selected',clearHist:'Clear history',confirmLogDel:'Permanently remove {n} selected log records? They also leave the revenue calendar. This cannot be undone.',confirmClearHist:'Clear history? {n} records (deleted bookings and bookings dated before today) will be permanently removed, including their revenue in the calendar. Today and upcoming bookings are kept. This cannot be undone.',showAll:'Reset / Show all',savedLocal:'Saved & synced',lgTitle:'Sign in',live:'Live sync',newWin:'New window',workspace:'Section',newSecPh:'new-section',openBtn:'Open',opSecHint2:'Everyone assigned to the same section works on the same bookings. Leave empty to use "main".',lgUser:'Username',lgPass:'Password',lgBtn:'Sign in',loginBad:'Wrong username or password',logout:'Sign out',roleAdmin:'Admin',roleOperator:'Operator',adminPanel:'Admin panel',viewOnly:'View only',noPerm:'You do not have permission for this action',pAdd:'Add',pComplete:'Complete',pCancel:'Cancel',pDelete:'Delete',pFin:'Financials',newOp:'New operator',opName:'Username',opPass:'Password',opSection:'Section / database',opCreate:'Create operator',opSaveSec:'Save section',opReset:'Reset password',opDel:'Remove account',opSure:'Tap again to confirm',opNewPw:'New password',opSecHint:'Operators with the same section share one database. Leave empty for a private database.',opPwDone:'Password updated',opGone:'Account removed',err_badName:'Username: 2-24 letters, numbers, _ or -',err_shortPw:'Password is too short (min 6)',err_badSection:'Invalid section name',err_secTaken:'This section name is reserved',err_noDelAdmin:'This account cannot be removed',err_forbidden:'Not allowed',saving:'Saving…',saveFail:'Save failed',fileStore:'Synced live to the cloud (Firebase) and cached on this device.',browserStore:'Synced live to the cloud (Firebase) and cached on this device.',openLog:'View in Bookings Log',tPurged:'Log records removed',tExt:'Time extended',tPaid:'Payment updated',tStatus:'Status updated',busy:'In use now',later:'Booked later today',imported:'Backup restored.',badFile:'Invalid backup file.',dlUnavailable:'File download is unavailable in this view.'},
+ ar:{setupTitle:'الإعداد الأول',setupBtn:'إنشاء حساب المدير',setupHint:'لا يوجد مدير بعد. اختر اسم المستخدم وكلمة المرور للمدير (6 أحرف على الأقل).',err_authErr:'تعذر إنشاء الحساب (كلمة المرور 6 على الأقل، ويجب تفعيل تسجيل الدخول بالبريد وكلمة المرور في Firebase)',err_nameTaken:'اسم المستخدم موجود مسبقاً',spHead:'المساحات المسموحة',spHint:'يرى المشغّل ويدير الفئات المحددة فقط. المدير لديه صلاحية كاملة دائماً.',err_noSpaces:'اختر فئة واحدة على الأقل',noSpaces:'لم يتم تعيين أي فئة مساحات لحسابك. تواصل مع المدير.',nHead:'إشعارات الحجوزات',nHint:'استلم تنبيهاً على جهازك مع صوت عند إضافة مستخدم آخر لحجز جديد.',nEnable:'تفعيل الإشعارات',nTest:'إرسال تنبيه تجريبي',nOn:'الإشعارات مفعّلة.',nDenied:'الإشعارات محظورة. اسمح بها من إعدادات المتصفح أو الموقع.',nUnsup:'هذا المتصفح لا يدعم إشعارات النظام (على الآيفون أضف التطبيق إلى الشاشة الرئيسية أولاً).',nTitle:'وصلك حجز جديد، شوفه / New booking received, check it out!',nBody:'تم إضافة حجز جديد: ',nMany:'{n} حجوزات جديدة / {n} new bookings',nTestBody:'الإشعارات تعمل / Notifications are working.',pOn:'الإشعارات بالخلفية مفعّلة: يوصلك إشعار بالحجز الجديد حتى لو التطبيق مسدود.',pOff:'الإشعارات بالخلفية غير مفعّلة على هذا الجهاز.',pEnable:'تفعيل الإشعارات بالخلفية',pTest:'تجربة والتطبيق مسدود',pTestSent:'سد التطبيق أو صغّره هسه. الإشعار التجريبي يوصل خلال 5 ثواني تقريباً.',pTestFail:'تعذر إرسال التجربة.',pNoServer:'سيرفر الإشعارات بعده غير مجهّز (دالة Netlify + مفتاح Firebase). لحد ما يتجهز، الإشعارات توصل بس والتطبيق مفتوح.',pUnsup:'هذا المتصفح ما يستلم إشعارات والتطبيق مسدود. على الآيفون/الآيباد: أضف التطبيق للشاشة الرئيسية وافتحه منها (iOS 16.4 أو أحدث).',pErr:'تعذر تفعيل الإشعارات بالخلفية. حاول مرة ثانية.',title:'حجوزات السايبر كافيه',sub:'إدارة الحجوزات',overview:'نظرة عامة',rooms:'غرف',sections:'سكشنات VIP',newB:'حجز جديد',editB:'تعديل الحجز',search:'ابحث بالاسم أو الهاتف…',all:'الكل',pending:'بانتظار الوصول',done:'تم / مكتمل',cancelled:'ملغي',total:'الإجمالي',name:'اسم العميل',phone:'رقم هاتف العميل',space:'الغرفة / السكشن',start:'وقت البداية',end:'وقت النهاية',dur:'المدة',type:'نوع العميل',req:'شنو يريد العميل / التفاصيل',date:'التاريخ',regular:'عادي',vip:'VIP',group:'مجموعة',save:'حفظ',cancel:'إغلاق',del:'حذف',copy:'نسخ',copied:'تم النسخ',reset:'إعادة البيانات التجريبية',confirmReset:'إعادة ضبط كل البيانات إلى النماذج التجريبية؟',confirmDel:'حذف هذا الحجز؟ سيبقى في سجل الحجوزات بعلامة محذوف.',none:'لا توجد حجوزات',bookings:'حجوزات',active:'نشط',allDates:'كل التواريخ',summary:'ملخص الحجز',conflict:'هذا المكان محجوز مسبقاً في هذا الوقت.',invalid:'أدخل الاسم والهاتف ووقتاً صحيحاً (واختر جهازاً واحداً على الأقل لـ Eco وسكشنات VIP).',pickSpace:'اختر غرفة أو سكشن لعرض جدولها',roomsHint:'غرف خاصة وجماعية',secHint:'مناطق أجهزة الألعاب',h:'س',m:'د',now:'الآن',eco:'حاسبات عادي / Eco',cinema:'السينما',cinHint:'قاعة السينما الخاصة',tables:'طاولات',table:'طاولة',time:'الوقت',tblHint:'45 طاولة · بدون سعر وبدون مؤقت · الحجوزات المكتملة تنتقل إلى سجل الحجوزات',notes:'ملاحظات',images:'الصور',addImg:'إضافة',camera:'الكاميرا',imgHint:'وصولات، هويات أو ملاحظات. يتم ضغط الصور وحفظها مع الحجز (بحد أقصى {n}).',imgErr:'تعذر قراءة إحدى الصور. استخدم صورة JPG أو PNG أو WebP.',imgMax:'الحد الأقصى {n} صور لكل حجز.',imgBusy:'جارٍ المعالجة…',imgRemove:'حذف الصورة',imgOpen:'اضغط للتكبير',invalidTbl:'أدخل اسم العميل والتاريخ والوقت واختر طاولة واحدة على الأقل.',tblFree:'مجاناً',pc:'رقم الجهاز',cost:'التكلفة',paid:'مدفوع',unpaid:'غير مدفوع',payment:'الدفع',rates:'سعر الساعة',unpaidTotal:'غير المدفوع',iqd:'د.ع',ecoHint:'32 جهاز عادي',perHr:'للساعة',free:'متاح',pcs:'الأجهزة',selectAll:'تحديد الكل',clear:'مسح',selected:'حجوزات محددة',markDone:'تحديد كمكتمل (مكتمل للكل)',delSel:'حذف المحدد',confirmBulk:'حذف {n} حجوزات محددة؟ ستبقى في سجل الحجوزات بعلامة محذوف.',rateNote:'الغرف: للغرفة بالساعة. سكشنات VIP وEco: للجهاز بالساعة. السينما: بالساعة. الطاولات: مجاناً وبدون مؤقت.',timeEnded:'انتهى الوقت',endingSoon:'ينتهي قريباً',paidTotal:'المدفوع',conflictTitle:'تعارض في الوقت مع حجز موجود',override:'تأكيد الحجز رغم التعارض',overrideNeeded:'يوجد تعارض: عدّل الوقت أو الجهاز، أو فعّل خانة التأكيد للحفظ رغم التعارض.',conflictHint:'غيّر الوقت أو الجهاز أعلاه لحل التعارض.',plus30:'+30 د',plus60:'+1 س',extend:'تمديد',extendConflict:'التمديد يتعارض مع حجز آخر:',extendAnyway:'تمديد رغم ذلك',settings:'الإعدادات',timerAlerts:'المؤقت والتنبيهات',warnMin:'تنبيه قرب الانتهاء (دقائق قبل النهاية)',soundAlert:'تنبيه صوتي عند قرب انتهاء الوقت أو انتهائه',visualAlert:'تنبيهات مرئية (تحذير أصفر ووميض انتهى الوقت)',display:'العرض',compactView:'بطاقات حجز مضغوطة',backup:'النسخ الاحتياطي والاستعادة',exportB:'تصدير نسخة احتياطية (JSON)',importB:'استيراد / استعادة نسخة احتياطية',clearAll:'مسح كل البيانات',confirmImport:'استعادة نسخة تحتوي {n} حجوزات؟ سيتم استبدال كل الحجوزات والأسعار والإعدادات الحالية.',importOk:'استعادة',confirmClear:'حذف كل الحجوزات وإعادة الأسعار والإعدادات الافتراضية؟ لا يمكن التراجع. صدّر نسخة احتياطية أولاً.',exported:'تم تجهيز النسخة الاحتياطية.',menu:'القائمة',board:'لوحة الحجوزات',log:'سجل الحجوزات',fin:'التقويم المالي',allRooms:'كل الغرف',amount:'المبلغ',counted:'مكتمل',noDay:'لا توجد حجوزات في هذا اليوم',byRoom:'الإيراد حسب الغرفة',dayRev:'إيراد اليوم',monthRev:'إيراد الشهر',logHint:'كل الحجوزات المسجلة، الأحدث أولاً',finHint:'الإيراد يحتسب الحجوزات المكتملة فقط (بما فيها المحذوفة لاحقاً)',tSaved:'تم حفظ الحجز',tDeleted:'تم حذف الحجز',deleted:'محذوف',searchLog:'ابحث بالاسم أو الهاتف أو الغرفة أو الحالة أو التاريخ…',delLogSel:'حذف المحدد',clearHist:'مسح السجل',confirmLogDel:'حذف {n} سجلات محددة نهائياً؟ ستُحذف أيضاً من التقويم المالي ولا يمكن التراجع.',confirmClearHist:'مسح السجل؟ سيتم حذف {n} سجلاً نهائياً (الحجوزات المحذوفة والحجوزات قبل اليوم) مع إيراداتها في التقويم المالي. حجوزات اليوم والقادمة تبقى. لا يمكن التراجع.',showAll:'إعادة ضبط / عرض الكل',savedLocal:'تم الحفظ والمزامنة',lgTitle:'تسجيل الدخول',live:'مزامنة مباشرة',newWin:'نافذة جديدة',workspace:'القسم',newSecPh:'قسم-جديد',openBtn:'فتح',opSecHint2:'كل من تم تعيينه لنفس القسم يعمل على نفس الحجوزات. اتركه فارغاً لاستخدام main.',lgUser:'اسم المستخدم',lgPass:'كلمة المرور',lgBtn:'دخول',loginBad:'اسم المستخدم أو كلمة المرور غير صحيحة',logout:'خروج',roleAdmin:'مدير',roleOperator:'مشغّل',adminPanel:'لوحة الإدارة',viewOnly:'عرض فقط',noPerm:'ليس لديك صلاحية لهذا الإجراء',pAdd:'إضافة',pComplete:'إكمال',pCancel:'إلغاء',pDelete:'حذف',pFin:'المالية',newOp:'مشغّل جديد',opName:'اسم المستخدم',opPass:'كلمة المرور',opSection:'القسم / قاعدة البيانات',opCreate:'إنشاء مشغّل',opSaveSec:'حفظ القسم',opReset:'تغيير كلمة المرور',opDel:'حذف الحساب',opSure:'اضغط مرة أخرى للتأكيد',opNewPw:'كلمة مرور جديدة',opSecHint:'المشغّلون بنفس القسم يشتركون بقاعدة بيانات واحدة. اتركه فارغاً لقاعدة خاصة.',opPwDone:'تم تحديث كلمة المرور',opGone:'تم حذف الحساب',err_badName:'اسم المستخدم: 2-24 حرفاً أو رقماً أو _ أو -',err_shortPw:'كلمة المرور قصيرة (6 على الأقل)',err_badSection:'اسم قسم غير صالح',err_secTaken:'اسم القسم هذا محجوز',err_noDelAdmin:'لا يمكن حذف هذا الحساب',err_forbidden:'غير مسموح',saving:'جارٍ الحفظ…',saveFail:'فشل الحفظ',fileStore:'مزامنة مباشرة مع السحابة (Firebase) مع نسخة مخبأة على هذا الجهاز.',browserStore:'مزامنة مباشرة مع السحابة (Firebase) مع نسخة مخبأة على هذا الجهاز.',openLog:'عرض في سجل الحجوزات',tPurged:'تم حذف السجلات',tExt:'تم تمديد الوقت',tPaid:'تم تحديث الدفع',tStatus:'تم تحديث الحالة',busy:'قيد الاستخدام الآن',later:'محجوز لاحقاً اليوم',imported:'تمت استعادة النسخة الاحتياطية.',badFile:'ملف نسخة احتياطية غير صالح.',dlUnavailable:'تنزيل الملفات غير متاح في هذا العرض.'}};
+const ST={pending:{c:'amber',i:'clock'},done:{c:'emerald',i:'check'},cancelled:{c:'rose',i:'x'}};
+const SC={amber:'bg-amber-500/15 text-amber-300 border-amber-500/40',emerald:'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',rose:'bg-rose-500/15 text-rose-300 border-rose-500/40'};
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const mins=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+const durM=(s,e)=>{let d=mins(e)-mins(s);return d<=0?d+1440:d};
+const seed=()=>{const d=today();return[
+ {id:1,name:'Ahmed Al-Rubaie',phone:'0770 123 4567',space:'r1',date:d,start:'14:00',end:'17:00',type:'group',req:'6 players, FIFA tournament, large screen + 6 controllers',status:'pending'},
+ {id:2,name:'علي الكعبي',phone:'0781 555 2210',space:'r2',date:d,start:'16:00',end:'19:00',type:'vip',req:'غرفة VIP، ببجي مع تكييف قوي ومشروبات',status:'done'},
+ {id:3,name:'Zainab Hussein',phone:'0750 987 6543',space:'r3',date:d,start:'18:00',end:'20:30',type:'group',req:'Birthday party for 5 friends, Mario Kart setup',status:'pending'},
+ {id:4,name:'حسين الجبوري',phone:'0771 440 9087',space:'s1',pcs:[3],date:d,start:'12:00',end:'14:00',type:'regular',req:'جهاز PC 3 — RTX 4070، لعبة Valorant',status:'done'},
+ {id:5,name:'Omar Saleh',phone:'0782 301 7755',space:'s1',pcs:[5],date:d,start:'15:00',end:'18:00',type:'regular',req:'PC 5, CS2 practice, mechanical keyboard',status:'pending'},
+ {id:6,name:'مريم الساعدي',phone:'0790 612 3344',space:'s2',pcs:[1,2],date:d,start:'13:00',end:'15:30',type:'vip',req:'جهازين متجاورين، Fortnite مع صديقتها',status:'cancelled'},
+ {id:7,name:'Yousif Karim',phone:'0773 218 6690',space:'s2',pcs:[2,3],date:d,start:'17:00',end:'21:00',type:'regular',req:'PC 2 and PC 3, League of Legends ranked',status:'pending'},
+ {id:8,name:'كرار الموسوي',phone:'0783 774 1128',space:'s3',pcs:[1,2,3,4,5],date:d,start:'19:00',end:'22:00',type:'group',req:'5 أجهزة متجاورة، دوري Dota 2',status:'pending'},
+ {id:9,name:'Sara Ali',phone:'0751 663 0012',space:'s3',pcs:[2],date:d,start:'10:00',end:'12:00',type:'regular',req:'Streaming PC with webcam & mic',status:'done'},
+ {id:10,name:'Mustafa Al-Tamimi',phone:'0772 890 1456',space:'r4',date:d,start:'15:00',end:'18:00',type:'vip',req:'VIP room, 4 players, PS5 + Mortal Kombat tournament',status:'pending'},
+ {id:11,name:'نور الهدى الشمري',phone:'0780 345 9821',space:'r5',date:d,start:'17:00',end:'20:00',type:'group',req:'مجموعة 6 أشخاص، ألعاب جماعية وشاشة كبيرة',status:'pending'},
+ {id:12,name:'Hassan Falah',phone:'0774 221 8890',space:'e1',pc:5,date:d,start:'13:00',end:'15:00',type:'regular',req:'Browsing & online course',status:'done',paid:true},
+ {id:13,name:'ياسر العبيدي',phone:'0785 410 6632',space:'e1',pc:12,date:d,start:'16:00',end:'19:00',type:'regular',req:'لعبة ببجي مع سماعات رأس',status:'pending',paid:false},
+ {id:14,name:'Rana Jaber',phone:'0753 902 1147',space:'e1',pc:20,date:d,start:'18:00',end:'20:00',type:'regular',req:'Typing & printing documents',status:'pending',paid:true},
+ {id:15,name:'Mazin Ali',phone:'0776 118 4402',space:'e1',pcs:[1,2,3,4],date:d,start:'20:00',end:'22:00',type:'group',req:'4 friends side by side, CS2 team practice',status:'pending',paid:false},
+ {id:16,name:'Dhia Kareem',phone:'0771 305 7782',space:'s1',pcs:[1,2],date:d,start:'20:00',end:'22:00',type:'vip',req:'Two VIP PCs side by side, Valorant duo queue',status:'pending',paid:false},
+ {id:17,name:'ليث الدليمي',phone:'0782 660 9143',space:'s3',pcs:[3,4,5],date:d,start:'22:00',end:'23:30',type:'group',req:'ثلاثة أجهزة VIP، مباراة EA FC',status:'pending',paid:false},
+ {id:18,name:'Haider Al-Zubaidi',phone:'0775 402 1983',space:'r6',date:d,start:'18:00',end:'21:00',type:'group',req:'Zeta room, 5 players, EA FC tournament on the big screen',status:'pending',paid:false},
+ {id:19,name:'أبو حيدر',phone:'',space:'t1',pcs:[7],date:d,start:'12:00',end:'12:00',type:'regular',req:'طاولة قرب الشباك، 4 أشخاص',status:'pending'},
+ {id:20,name:'Sami Rashid',phone:'',space:'t1',pcs:[22],date:d,start:'13:30',end:'13:30',type:'regular',req:'Group of 6, birthday cake on arrival',status:'pending'}]};
+const KEY='cybercafe_bookings_v1',LK='cybercafe_lang_v1';
+const SK='cybercafe_settings_v1',DEFS={warnMin:15,sound:false,visual:true,compact:false};
+const MK='cybercafe_eco_v5',RK='cybercafe_rates_v1',DR={room:15000,sec:5000,eco:2000,cin:25000,tbl:0};
+const kindOf=id=>(SPACES.find(s=>s.id===id)||{}).k;
+const KINDS=['room','sec','eco','cin','tbl'],TABK={rooms:'room',sections:'sec',eco:'eco',cinema:'cin',tables:'tbl'};
+const isTbl=b=>!!b&&kindOf(b.space)==='tbl'; /* tables: no price, no duration / timer */
+let LG='en'; /* current UI language (set by App/Form render) for table labels */
+const solo=k=>k==='room'||k==='cin';
+const costOf=(b,r)=>isTbl(b)?0:Math.round((r[kindOf(b.space)]||0)*durM(b.start,b.end)/60*(!solo(kindOf(b.space))?Math.max(1,pcsOf(b).length):1));
+const isPaid=b=>b.paid??(b.status==='done');
+const pcLabel=(n,k)=>k==='tbl'?(LG==='ar'?'طاولة ':'Table ')+n:(k==='sec'?'VIP PC-':'PC-')+String(n).padStart(2,'0');
+const pcsOf=b=>b.pcs||(b.pc?[b.pc]:[]);
+const pcsText=b=>{const a=pcsOf(b);if(kindOf(b.space)==='tbl'&&a.length>1)return (LG==='ar'?'طاولات ':'Tables ')+a.join(LG==='ar'?'، ':', ')+' (×'+a.length+')';return a.map(n=>pcLabel(n,kindOf(b.space))).join(', ')};
+const HK='cybercafe_hist_v1';
+/* ---- image attachments: compressed JPEG data URLs saved inside the booking record ---- */
+const IMGMAX=4,IMGSIDE=900,IMGLEN=140000;
+const imgsOf=b=>(b&&Array.isArray(b.imgs)?b.imgs:[]).filter(x=>typeof x==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(x));
+const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const compressImg=file=>new Promise((res,rej)=>{if(!file||!(/^image\//.test(file.type||'')||/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(file.name||'')))return rej(new Error('type'));let url='';try{url=URL.createObjectURL(file)}catch(e){return rej(e)}const im=new Image();
+ im.onload=()=>{try{const w0=im.naturalWidth||im.width,h0=im.naturalHeight||im.height;if(!w0||!h0)throw new Error('size');
+  const draw=(side,q)=>{const sc=Math.min(1,side/Math.max(w0,h0)),w=Math.max(1,Math.round(w0*sc)),h=Math.max(1,Math.round(h0*sc)),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);return c.toDataURL('image/jpeg',q)};
+  let side=IMGSIDE,q=.72,d=draw(side,q);while(d.length>IMGLEN&&(q>.42||side>360)){if(q>.42)q-=.1;else{side=Math.round(side*.8);q=.6}d=draw(side,q)}
+  URL.revokeObjectURL(url);if(!/^data:image\/jpeg;base64,/.test(d))throw new Error('encode');res(d)}catch(e){URL.revokeObjectURL(url);rej(e)}};
+ im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('decode'))};im.src=url});
+function Lightbox({src,onClose,t}){useEffect(()=>{const k=e=>{if(e.key==='Escape')onClose()};window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k)},[]);
+ return ReactDOM.createPortal(<div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/90 p-3" onClick={onClose}><div className="relative" onClick={e=>e.stopPropagation()}><img src={src} alt="" className="lb-img"/><button type="button" onClick={onClose} aria-label={t.cancel} className="absolute top-2 end-2 w-10 h-10 rounded-full bg-black/70 border border-white/20 text-white flex items-center justify-center"><I n="x" s={20}/></button></div></div>,document.body)}
+const Thumbs=({list,size='w-16 h-16',onOpen,t})=>list.length?<div className="flex flex-wrap gap-2">{list.map((src,i)=><button key={i} type="button" title={t.imgOpen} onClick={e=>{e.stopPropagation();onOpen(src)}} className={`thumb opt ${size} rounded-lg overflow-hidden border border-[#2A4A75] hover:border-sky-400 bg-[#0F1D32]`}><img src={src} alt="" loading="lazy"/></button>)}</div>:null;
+const hist=()=>{let x=7;const r=n=>(x=x*48271%2147483647)%n,o=[],nw=new Date(),p=n=>String(n).padStart(2,'0');for(let k=1;k<=28;k++){const dt=new Date(nw-k*864e5),ds=new Date(dt-dt.getTimezoneOffset()*6e4).toISOString().slice(0,10),c=2+r(5);for(let j=0;j<c;j++){const s=SPD[r(SPD.length)],h=10+r(12),du=1+r(3),st=r(8)===0?'cancelled':'done',b={id:1000+k*10+j,h:1,name:['Ali','Sara','Omar','Noor','Hassan','Zainab','Kareem'][r(7)]+' '+['K.','M.','A.','S.'][r(4)],phone:'07'+(70+r(9))+' '+(100+r(900))+' '+(1000+r(9000)),space:s.id,date:ds,start:p(h)+':00',end:p((h+du)%24)+':00',type:['regular','vip','group'][r(3)],req:'',status:st,paid:st==='done'};if(s.k!=='room'){const n=s.k==='sec'?5:32,m=1+r(3),s0=1+r(n-m);b.pcs=Array.from({length:m},(_,i)=>s0+i)}o.push(b)}}return o};
+const load=()=>{try{const v=localStorage.getItem(KEY);if(v){let d=JSON.parse(v);if(!Array.isArray(d))throw 0;localStorage.setItem(HK,'1');localStorage.setItem(MK,'1');return d}}catch(e){try{localStorage.setItem('cybercafe_corrupt_'+Date.now(),localStorage.getItem(KEY)||'')}catch(e2){}}try{localStorage.setItem(HK,'1');localStorage.setItem(MK,'1')}catch(e){}return [...seed(),...hist()]};
+
+const UIK='cybercafe_ui_v1',META='cybercafe_meta_v1';
+const uiLS=()=>{try{return JSON.parse(localStorage.getItem(UIK)||'{}')||{}}catch(e){return {}}};
+const store=()=>window.cafeStore||null;
+let fileOK=true;
+async function hydrate(){const st=store();if(!st)return;try{const f=await Promise.race([st.load(),new Promise((_,j)=>setTimeout(()=>j(0),4000))]);if(!f||!f.ok){fileOK=false;return}const sn=f.data;if(!sn||!Array.isArray(sn.bookings))return;let lm=0,has=false;try{lm=+localStorage.getItem(META)||0;has=!!localStorage.getItem(KEY)}catch(e){}if(has&&lm>(sn.savedAt||0))return;const w=(k,v)=>localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));w(KEY,sn.bookings);if(sn.rates)w(RK,sn.rates);if(sn.settings)w(SK,sn.settings);if(sn.lang)w(LK,sn.lang);if(sn.ui)w(UIK,sn.ui);w(HK,'1');w(MK,'1');w(META,String(sn.savedAt||Date.now()))}catch(e){fileOK=false}}
+
+/* ---- new-booking alerts: in-app banner + sound (always) and native OS notification (when allowed); never for this client's own bookings ---- */
+const NTITLE='وصلك حجز جديد، شوفه / New booking received, check it out!';
+const notifOK=()=>typeof window!=='undefined'&&'Notification' in window;
+let ACTX=null;
+const unlockAudio=()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ACTX)ACTX=new A();if(ACTX.state==='suspended'&&ACTX.resume)ACTX.resume().catch(()=>{})}catch(e){}};
+['pointerdown','touchstart','keydown','click'].forEach(ev=>window.addEventListener(ev,unlockAudio,{passive:true}));
+/* fallback chime: a short WAV generated once and played through an <audio> element (used when Web Audio is unavailable or still locked) */
+let WAVURL=null,WAVEL=null;
+const wavUrl=()=>{if(WAVURL!==null)return WAVURL;try{const sr=8000,tn=[[988,0,.16],[1319,.18,.16],[1568,.36,.22]],n=Math.floor(sr*.62),buf=new ArrayBuffer(44+n*2),v=new DataView(buf),ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};ws(0,'RIFF');v.setUint32(4,36+n*2,true);ws(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const tt=i/sr;let s=0;for(const[f,d,l]of tn){if(tt>=d&&tt<d+l){const e=Math.min(1,(tt-d)/.01,(d+l-tt)/.05);s+=Math.sin(2*Math.PI*f*tt)*e*.5}}v.setInt16(44+i*2,Math.max(-1,Math.min(1,s))*32767,true)}WAVURL=URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}catch(e){WAVURL=''}return WAVURL};
+const audioFallback=()=>{try{const u=wavUrl();if(!u)return;if(!WAVEL)WAVEL=new Audio(u);WAVEL.currentTime=0;const p=WAVEL.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+const chime=()=>{try{unlockAudio();const x=ACTX;if(!x){audioFallback()}else{const go=()=>{const t0=x.currentTime+.02;[[988,0],[1319,.2],[1568,.4]].forEach(([f,d])=>{const o=x.createOscillator(),g=x.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(x.destination);g.gain.setValueAtTime(0.0001,t0+d);g.gain.linearRampToValueAtTime(.35,t0+d+.02);g.gain.exponentialRampToValueAtTime(.001,t0+d+.34);o.start(t0+d);o.stop(t0+d+.36)})};if(x.state==='running')go();else if(x.resume)x.resume().then(()=>{if(x.state==='running')go();else audioFallback()}).catch(audioFallback);else audioFallback()}}catch(e){audioFallback()}try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}};
+/* tab title / app badge while the page is in the background */
+const BASE_TITLE=document.title;let UNREAD=0;
+const bumpTitle=n=>{UNREAD+=n;try{document.title='('+UNREAD+') '+BASE_TITLE;if(navigator.setAppBadge)navigator.setAppBadge(UNREAD).catch(()=>{})}catch(e){}};
+const clearTitle=()=>{UNREAD=0;try{document.title=BASE_TITLE;if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{})}catch(e){}};
+let NICON=null;
+const notifIcon=()=>{if(NICON!==null)return NICON;try{const c=document.createElement('canvas');c.width=c.height=192;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,192,192);gr.addColorStop(0,'#2563EB');gr.addColorStop(1,'#38BDF8');g.fillStyle=gr;g.beginPath();if(g.roundRect)g.roundRect(0,0,192,192,40);else g.rect(0,0,192,192);g.fill();g.strokeStyle='#fff';g.lineWidth=10;g.lineCap='round';g.lineJoin='round';g.strokeRect(44,52,104,70);g.beginPath();g.moveTo(96,122);g.lineTo(96,144);g.moveTo(70,144);g.lineTo(122,144);g.stroke();NICON=c.toDataURL('image/png')}catch(e){NICON=''}return NICON};
+/* sw.js (next to this file) lets Android Chrome / an installed iPhone app show notifications: there `new Notification()` is not allowed, only registration.showNotification() */
+let SWREG=null;
+const regSW=()=>{try{if(!('serviceWorker' in navigator)||location.protocol==='file:')return Promise.resolve(null);if(!SWREG)SWREG=navigator.serviceWorker.register('sw.js').catch(()=>null);return SWREG}catch(e){return Promise.resolve(null)}};
+const getReg=async()=>{try{const rg=await regSW();if(!rg)return null;const r=await Promise.race([navigator.serviceWorker.ready,new Promise(res=>setTimeout(()=>res(null),2500))]);return r&&r.showNotification?r:(rg&&rg.showNotification?rg:null)}catch(e){return null}};
+const showSys=async(title,body,tag,lang)=>{if(!notifOK()||Notification.permission!=='granted')return false;const o={body,tag:tag||('cafe-'+Date.now()),renotify:true,vibrate:[200,100,200],dir:'auto',lang:lang==='ar'?'ar':'en'};const ic=notifIcon();if(ic){o.icon=ic;o.badge=ic}
+ try{const reg=await getReg();if(reg){await reg.showNotification(title,o);return true}}catch(e){}
+ try{const n=new Notification(title,o);n.onclick=()=>{try{window.focus();n.close()}catch(e){}};return true}catch(e){return false}};
+const BEEPED=new Set();
+const beep=c=>{try{const A=window.AudioContext||window.webkitAudioContext;const x=new A();for(let i=0;i<c;i++){const o=x.createOscillator(),g=x.createGain();o.connect(g);g.connect(x.destination);o.frequency.value=880;g.gain.value=.08;o.start(x.currentTime+i*.3);o.stop(x.currentTime+i*.3+.18)}setTimeout(()=>x.close(),c*300+300)}catch(e){}};
+function Countdown({b,t,big,cfg}){
+ const[n,setN]=useState(Date.now());
+ useEffect(()=>{const i=setInterval(()=>setN(Date.now()),1000);return()=>clearInterval(i)},[]);
+ const warn=(cfg&&cfg.warnMin)||15,sound=!!(cfg&&cfg.sound),visual=!cfg||cfg.visual!==false;
+ const tb=isTbl(b),s0=new Date(b.date+'T'+b.start).getTime(),e0=s0+durM(b.start,b.end)*60000,ph=(tb||b.status==='cancelled'||b.deleted)?0:(n>=s0&&n<e0?(e0-n<=warn*60000?2:1):(b.status==='done'&&n>=e0&&n-e0<6*3600000?3:0));
+ useEffect(()=>{if(!sound||(ph!==2&&ph!==3))return;const key=b.id+':'+b.end+':'+ph;if(BEEPED.has(key))return;BEEPED.add(key);beep(ph===3?3:1)},[ph,sound]);
+ if(tb||b.status==='cancelled'||b.deleted)return null;
+ const s=new Date(b.date+'T'+b.start).getTime(),e=s+durM(b.start,b.end)*60000;
+ const pad=x=>String(x).padStart(2,'0');
+ const fmt=ms=>{const T=Math.floor(ms/1000),h=Math.floor(T/3600);return(h?pad(h)+':':'')+pad(Math.floor(T%3600/60))+':'+pad(T%60)};
+ const sz=big?'text-base px-3 py-1.5':'text-xs px-2 py-1';
+ if(n>=s&&n<e){const r=e-n,low=r<=warn*60000;return <span className={`inline-flex items-center gap-1.5 rounded-md border font-semibold ${sz} ${low&&visual?SC.amber:'bg-cyan-500/15 text-cyan-300 border-cyan-500/40'}`}><I n="clock" s={big?16:12}/><bdi dir="ltr" className="font-mono">{fmt(r)}</bdi>{low&&<span>· {t.endingSoon}</span>}</span>}
+ if(b.status==='done'&&n>=e&&n-e<6*3600000)return <span className={`inline-flex items-center gap-1.5 rounded-md border font-semibold ${visual?'animate-pulse':''} ${sz} ${SC.rose}`}><I n="clock" s={big?16:12}/>{t.timeEnded} · <bdi dir="ltr" className="font-mono">+{fmt(n-e)}</bdi></span>;
+ return null}
+function Modal({children,onClose,w='max-w-lg'}){return <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 p-0 sm:p-4" onClick={onClose}><div onClick={e=>e.stopPropagation()} className={`panel w-full ${w} max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[#0F1D32] border border-[#1E3A5F] p-5 shadow-2xl shadow-sky-900/30`}>{children}</div></div>}
+
+function Login({onDone}){
+ const[lg,setLg]=useState(()=>{try{return localStorage.getItem(LK)||'en'}catch(e){return 'en'}});
+ const t=T[lg],ar=lg==='ar',[u,setU]=useState(''),[p,setP]=useState(''),[err,setErr]=useState(''),[busy,setBusy]=useState(false);
+ useEffect(()=>{document.documentElement.dir=ar?'rtl':'ltr'},[ar]);
+ const[setup,setSetup]=useState(false);useEffect(()=>{const a=window.cafeApi;a&&a.needSetup&&a.needSetup().then(setSetup).catch(()=>{})},[]);
+ const go=async()=>{if(busy)return;setBusy(true);setErr('');try{const r=await (setup?window.cafeApi.setup:window.cafeApi.login)({username:u.trim(),password:p});if(r&&r.success){try{localStorage.setItem(LK,lg)}catch(e){}await onDone(r.user);return}setErr((r&&r.message)||(setup&&r&&t['err_'+r.code])||t.loginBad)}catch(e){setErr((e&&e.message)||t.loginBad)}setBusy(false)};
+ const inp='w-full mt-1 bg-[#132540] border border-[#1E3A5F] rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-sky-400',kd=e=>{if(e.key==='Enter')go()};
+ return <div className='min-h-screen bg-[#09111E] flex items-center justify-center p-4 text-slate-200'><div className='panel w-full max-w-sm rounded-2xl bg-[#0F1D32] border border-[#1E3A5F] p-6 shadow-2xl shadow-black/40'>
+  <div className='flex items-center justify-between mb-5'><div className='flex items-center gap-3'><div className='w-11 h-11 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] flex items-center justify-center text-white'><I n='monitor' s={22}/></div><div><h1 className='font-bold text-white leading-tight'>{t.title}</h1><p className='text-xs text-sky-300/80'>{setup?t.setupTitle:t.lgTitle}</p></div></div><button onClick={()=>{const n=ar?'en':'ar';setLg(n);try{localStorage.setItem(LK,n)}catch(e){}}} className='px-2.5 py-1.5 rounded-xl border border-sky-400/60 text-sky-300 text-xs font-semibold'>{ar?'English':'العربية'}</button></div>
+  {setup&&<p className='text-xs text-amber-300 mb-3'>{t.setupHint}</p>}
+  <label className='block text-xs text-slate-400 mb-3'>{t.lgUser}<input className={inp} dir='ltr' autoFocus value={u} onChange={e=>setU(e.target.value)} onKeyDown={kd}/></label>
+  <label className='block text-xs text-slate-400 mb-3'>{t.lgPass}<input className={inp} dir='ltr' type='password' value={p} onChange={e=>setP(e.target.value)} onKeyDown={kd}/></label>
+  {err&&<p className='text-sm text-rose-300 mb-3'>{err}</p>}
+  <button onClick={go} disabled={busy||!u||!p} className='opt w-full py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-500 text-white font-semibold'>{setup?t.setupBtn:t.lgBtn}</button></div></div>}
+
+function AdminView({t,toast}){
+ const api=window.cafeApi,SPK=[['room',t.rooms],['sec',t.sections],['eco',t.eco],['cin',t.cinema],['tbl',t.tables]],PKS=[['canAdd',t.pAdd],['canComplete',t.pComplete],['canCancel',t.pCancel],['canDelete',t.pDelete],['canViewFinancials',t.pFin]];
+ const[users,setUsers]=useState([]),[pw,setPw]=useState({}),[sc,setSc]=useState({}),[arm,setArm]=useState(''),[secs,setSecs]=useState([]),[nu,setNu]=useState({username:'',password:'',section:'',permissions:{canAdd:true,canComplete:true,canCancel:true,canDelete:false,canViewFinancials:false},spaces:['room','sec','eco','cin','tbl']});
+ const refresh=async()=>{try{const x=await api.getUsers();setUsers(x);setSc(Object.fromEntries(x.map(y=>[y.username,y.section])));try{setSecs(await api.listSections())}catch(e2){}}catch(e){}};
+ useEffect(()=>{refresh();return api.onUsers?api.onUsers(x=>setUsers(x)):undefined},[]);
+ const run=async(p,ok)=>{try{const r=await p;if(r&&r.success){toast(ok||t.tSaved);await refresh();return true}toast(t['err_'+(r&&r.code)]||t.noPerm,'cancelled')}catch(e){toast(t.noPerm,'cancelled')}return false};
+ const inp='w-full bg-[#0F1D32] border border-[#1E3A5F] rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-sky-400';
+ const chip=(on,l,f)=><button key={l} onClick={f} className={`opt px-2.5 py-1.5 rounded-lg border text-xs ${on?SC.emerald:'border-[#1E3A5F] text-slate-400 hover:text-white'}`}>{on?'✓ ':''}{l}</button>;
+ const sm='opt px-3 py-2 rounded-xl border border-sky-500/50 bg-sky-500/10 text-sky-200 text-xs';
+ const box=(on,l,f)=><label key={l} className={`opt flex items-center gap-2 px-3 py-2 rounded-xl border text-xs cursor-pointer select-none ${on?SC.emerald:'border-[#1E3A5F] text-slate-400 hover:text-white'}`}><input type='checkbox' checked={!!on} onChange={f} style={{width:18,height:18,accentColor:'#10b981'}}/>{l}</label>;
+ return <div className='grid gap-4'><datalist id='cafe-secs'>{secs.map(s=><option key={s} value={s}/>)}</datalist>
+  <div className='rounded-2xl bg-[#132540] border border-[#1E3A5F] p-4'><h3 className='font-semibold text-white mb-3 flex items-center gap-2'><I n='plus'/>{t.newOp}</h3>
+   <div className='grid sm:grid-cols-3 gap-2 mb-2'><input className={inp} dir='ltr' placeholder={t.opName} value={nu.username} onChange={e=>setNu({...nu,username:e.target.value})}/><input className={inp} dir='ltr' placeholder={t.opPass} value={nu.password} onChange={e=>setNu({...nu,password:e.target.value})}/><input className={inp} dir='ltr' list='cafe-secs' placeholder={t.opSection} value={nu.section} onChange={e=>setNu({...nu,section:e.target.value})}/></div>
+   <p className='text-[11px] text-slate-500 mb-3'>{t.opSecHint2}</p>
+   <div className='flex flex-wrap gap-2 mb-3'>{PKS.map(([k,l])=>chip(nu.permissions[k],l,()=>setNu({...nu,permissions:{...nu.permissions,[k]:!nu.permissions[k]}})))}</div>
+   <div className='text-[11px] text-slate-400 mb-1.5'>{t.spHead}</div><div className='flex flex-wrap gap-2 mb-1'>{SPK.map(([k,l])=>box(nu.spaces.includes(k),l,()=>setNu({...nu,spaces:nu.spaces.includes(k)?nu.spaces.filter(x=>x!==k):[...nu.spaces,k]})))}</div><p className='text-[11px] text-slate-500 mb-3'>{t.spHint}</p>
+   <button onClick={async()=>{if(!nu.spaces.length){toast(t.err_noSpaces,'cancelled');return}if(await run(api.saveUser(nu),t.tSaved))setNu({...nu,username:'',password:'',section:''})}} className='opt px-4 py-2 rounded-xl bg-[#2563EB] text-white text-sm font-semibold'>{t.opCreate}</button></div>
+  {users.map(u=>{const au=u.role==='admin',pm=u.permissions,vo=!au&&!(pm.canAdd||pm.canComplete||pm.canCancel||pm.canDelete);return <div key={u.username} className='rounded-2xl bg-[#132540] border border-[#1E3A5F] p-4'>
+   <div className='flex flex-wrap items-center gap-2 mb-3'><I n='user'/><b className='text-white' dir='ltr'>{u.username}</b><span className={`px-2 py-0.5 rounded-full border text-xs ${au?SC.amber:SC.emerald}`}>{au?t.roleAdmin:t.roleOperator}</span><span className='text-xs text-slate-500' dir='ltr'>{u.section}</span>{vo&&<span className={`px-2 py-0.5 rounded-full border text-xs ${SC.amber}`}>{t.viewOnly}</span>}</div>
+   {!au&&<><div className='flex flex-wrap gap-2 mb-3'>{PKS.map(([k,l])=>chip(pm[k],l,()=>run(api.saveUser({username:u.username,permissions:{...pm,[k]:!pm[k]}}))))}</div>
+   <div className='text-[11px] text-slate-400 mb-1.5'>{t.spHead}</div><div className='flex flex-wrap gap-2 mb-3'>{SPK.map(([k,l])=>box(u.spaces.includes(k),l,()=>{const cur=u.spaces,nx=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k];if(!nx.length){toast(t.err_noSpaces,'cancelled');return}run(api.saveUser({username:u.username,spaces:nx}))}))}</div>
+   <div className='flex flex-wrap items-center gap-2 mb-2'><input className={inp+' max-w-[180px]'} dir='ltr' list='cafe-secs' value={sc[u.username]??''} onChange={e=>setSc({...sc,[u.username]:e.target.value})} placeholder={t.opSection}/><button onClick={()=>run(api.saveUser({username:u.username,section:sc[u.username]}))} className={sm}>{t.opSaveSec}</button></div></>}
+   <div className='flex flex-wrap items-center gap-2'><input className={inp+' max-w-[180px]'} dir='ltr' value={pw[u.username]||''} onChange={e=>setPw({...pw,[u.username]:e.target.value})} placeholder={t.opNewPw}/><button onClick={async()=>{const v=pw[u.username]||'';if(v.length<6){toast(t.err_shortPw,'cancelled');return}if(await run(api.saveUser({username:u.username,password:v}),t.opPwDone))setPw({...pw,[u.username]:''})}} className={sm}>{t.opReset}</button>
+   {!au&&<button onClick={async()=>{if(arm!==u.username){setArm(u.username);setTimeout(()=>setArm(''),3000);return}setArm('');await run(api.deleteUser(u.username),t.opGone)}} className='opt px-3 py-2 rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-300 text-xs'>{arm===u.username?t.opSure:t.opDel}</button>}</div></div>})}</div>}
+
+const CK=()=>[KEY,RK,SK,UIK,META,HK,MK].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+function Root(){
+ const[me,setMe]=useState(null),[boot,setBoot]=useState(true),[wait,setWait]=useState(false);
+ const enter=async u=>{CK();fileOK=true;await hydrate();setMe(u)};
+ useEffect(()=>{(async()=>{try{const u=await window.cafeApi.session();if(u)await enter(u)}catch(e){}setBoot(false)})()},[]);
+ const meRef=useRef(null);meRef.current=me;
+ useEffect(()=>{const a=window.cafeApi;if(!a.onSession)return;return a.onSession(async u=>{const cur=meRef.current;if(!cur)return;if(!u){window.__lastSnap=null;CK();setMe(null);return}if(u.section!==cur.section){setWait(true);await new Promise(r=>setTimeout(r,60));window.__lastSnap=null;CK();fileOK=true;await hydrate();setMe(u);setWait(false)}else setMe(u)})},[]);
+ const out=async()=>{try{const st=store();if(st&&fileOK&&window.__lastSnap)await st.save(window.__lastSnap)}catch(e){}try{await window.cafeApi.logout()}catch(e){}window.__lastSnap=null;CK();setMe(null)};
+ const sw=async s=>{try{const st=store();if(st&&fileOK&&window.__lastSnap)await st.save(window.__lastSnap)}catch(e){}setWait(true);await new Promise(r=>setTimeout(r,60));let r=null;try{r=await window.cafeApi.setSection(s)}catch(e){}if(r&&r.success){window.__lastSnap=null;CK();fileOK=true;await hydrate();setMe(r.user)}setWait(false);return r};
+ if(boot||wait)return <div className='min-h-screen bg-[#09111E]'/>;
+ return me?<App key={me.username+':'+me.section} me={me} onLogout={out} onSwitch={sw}/>:<Login onDone={enter}/>}
+
+function App({me,onLogout,onSwitch}){
+ /* operator space permissions: admin = everything; missing metadata = everything */
+ const adm0=me.role==='admin',okK=adm0?KINDS:(Array.isArray(me.spaces)?me.spaces:KINDS),okKey=okK.join(),kOk=id=>adm0||okK.includes(kindOf(id));
+ const SPACES=adm0?SPALL:SPALL.filter(s=>okK.includes(s.k)); /* shadows the global list: every selector/list below only sees permitted spaces */
+ const[lang,setLang]=useState(()=>{try{return localStorage.getItem(LK)||'en'}catch(e){return 'en'}});
+ const[all,setData]=useState(load);
+ const data=useMemo(()=>adm0?all:all.filter(b=>kOk(b.space)),[all,okKey]); /* data = what this user may see; all = full workspace (always what gets saved) */
+ const[tab,setTab]=useState(()=>uiLS().tab||'overview');
+ const[sel,setSel]=useState(()=>uiLS().sel||null);
+ const[q,setQ]=useState(()=>uiLS().q||'');
+ const[sf,setSf]=useState(()=>uiLS().sf||'all');
+ const[df,setDf]=useState(()=>uiLS().df||'');
+ const[spf,setSpf]=useState(()=>uiLS().spf||'');
+ const[pcf,setPcf]=useState(0),[tf,setTf]=useState(0),[zoom,setZoom]=useState(null);
+ const[showRates,setShowRates]=useState(false);
+ const[dlg,setDlg]=useState(null);
+ const[msg,setMsg]=useState('');
+ const[settings,setSettings]=useState(()=>{try{return {...DEFS,...JSON.parse(localStorage.getItem(SK)||'{}')}}catch(e){return DEFS}});
+ const[selIds,setSelIds]=useState([]);
+ const[rates,setRates]=useState(()=>{try{return {...DR,...JSON.parse(localStorage.getItem(RK)||'{}')}}catch(e){return DR}});
+ const[form,setForm]=useState(null);
+ const[detail,setDetail]=useState(null);
+ const[copied,setCopied]=useState(null);
+ const t=T[lang],ar=lang==='ar';LG=lang;
+ const sp=id=>SPACES.find(s=>s.id===id);
+ const spn=id=>sp(id)[lang];
+ const[now,setNow]=useState(Date.now());useEffect(()=>{const i=setInterval(()=>setNow(Date.now()),15000);return()=>clearInterval(i)},[]);
+ const[toasts,setToasts]=useState([]);
+ const[menu,setMenu]=useState(false),[lf,setLf]=useState(()=>uiLS().lf||''),[ls,setLs]=useState(()=>uiLS().ls||''),[lq,setLq]=useState(()=>uiLS().lq||''),[logSel,setLogSel]=useState([]),[fm,setFm]=useState(0),[fd,setFd]=useState(()=>uiLS().fd||'');
+ const toast=(m,k)=>{const id=Date.now()+Math.random();setToasts(a=>[...a.slice(-2),{id,m,k}]);setTimeout(()=>setToasts(a=>a.map(x=>x.id===id?{...x,out:1}:x)),2200);setTimeout(()=>setToasts(a=>a.filter(x=>x.id!==id)),2500)};
+ const leave=(ids,fn)=>{ids.forEach(id=>{const el=document.querySelector('[data-bid="'+id+'"]');if(el)el.classList.add('leaving')});setTimeout(fn,260)};
+ const live=id=>{const bs=data.filter(b=>b.space===id&&b.status!=='cancelled'&&!b.deleted);const st=b=>new Date(b.date+'T'+b.start).getTime();if(bs.some(b=>now>=st(b)&&now<st(b)+durM(b.start,b.end)*6e4))return 'busy';return bs.some(b=>b.status==='pending'&&b.date===today()&&st(b)>now)?'soon':'free'};
+ useEffect(()=>{document.documentElement.dir=ar?'rtl':'ltr';document.documentElement.lang=lang;try{localStorage.setItem(LK,lang)}catch(e){}},[lang]);
+ useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}},[all]);
+ useEffect(()=>{try{localStorage.setItem(RK,JSON.stringify(rates))}catch(e){}},[rates]);
+ useEffect(()=>{try{localStorage.setItem(SK,JSON.stringify(settings))}catch(e){}},[settings]);
+ useEffect(()=>{setSelIds([])},[tab,sel,sf,df,spf,pcf,tf,q]);
+ useEffect(()=>{setLogSel([])},[tab,lf,ls,lq,fd]);
+ const[saveInfo,setSaveInfo]=useState({st:'saved',at:Date.now()}),snapRef=useRef(null),ui={tab,sel,lf,ls,lq,fd,sf,df,spf,q};
+ useEffect(()=>{const snap={app:'cybercafe',version:2,savedAt:Date.now(),lang,bookings:all,rates,settings,ui};snapRef.current=snap;window.__lastSnap=snap;try{localStorage.setItem(UIK,JSON.stringify(ui));localStorage.setItem(META,String(snap.savedAt))}catch(e){}const st=store();if(!st||!fileOK){setSaveInfo({st:st?'error':'saved',at:snap.savedAt});return}setSaveInfo(s=>({...s,st:'saving'}));const tm=setTimeout(()=>{st.save(snap).then(r=>{if(r&&r.bookings)setData(r.bookings);if(r&&!r.ok&&String(r.error).startsWith('forbidden'))toast(t.noPerm,'cancelled');setSaveInfo({st:r&&r.ok?'saved':'error',at:Date.now()})}).catch(()=>setSaveInfo({st:'error',at:Date.now()}))},250);return()=>clearTimeout(tm)},[all,rates,settings,lang,tab,sel,lf,ls,lq,fd,sf,df,spf,q]);
+ useEffect(()=>{const st=store();const fl=()=>{if(st&&fileOK&&snapRef.current){try{st.saveSync(snapRef.current)}catch(e){}}};window.addEventListener('beforeunload',fl);window.addEventListener('pagehide',fl);const off=st&&st.onFlush?st.onFlush(()=>{fl();st.flushDone&&st.flushDone()}):null;return()=>{window.removeEventListener('beforeunload',fl);window.removeEventListener('pagehide',fl);off&&off()}},[]);
+ useEffect(()=>{const st=store();if(!st||!st.onChanged)return;return st.onChanged(p=>{if(p&&Array.isArray(p.bookings))setData(p.bookings);if(p&&p.rates)setRates({...DR,...p.rates})})},[]);
+ const[np,setNp]=useState(()=>notifOK()?Notification.permission:'unsupported');
+ const[pushSt,setPushSt]=useState('off'),pushRef=useRef('off');pushRef.current=pushSt;
+ const syncPush=async force=>{const cp=window.cafePush;if(!cp)return setPushSt('unsupported');try{let st=await cp.status();if(st!=='unsupported'&&notifOK()&&Notification.permission==='granted'&&(st!=='on'||force))st=await cp.subscribe();setPushSt(st)}catch(e){setPushSt('error')}};
+ useEffect(()=>{syncPush(true);const m=e=>{if(e&&e.data&&e.data.type==='cafe-resubscribe')syncPush(true)};try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',m)}catch(e){}return()=>{try{navigator.serviceWorker&&navigator.serviceWorker.removeEventListener('message',m)}catch(e){}}},[]);
+ const testPush=async()=>{toast(t.pTestSent);try{const r=await window.cafePush.test();if(!r||!r.sent)toast(t.pTestFail,'cancelled')}catch(e){toast(t.pTestFail,'cancelled')}};
+ const nRef=useRef(null);nRef.current={t,lang};const kRef=useRef(null);kRef.current=kOk;
+ const[alerts,setAlerts]=useState([]);
+ const pushAlert=(title,body,spId,tn)=>{const id=Date.now()+Math.random();setAlerts(a=>[...a.slice(-2),{id,title,body,sp:spId,tn}]);setTimeout(()=>setAlerts(a=>a.filter(x=>x.id!==id)),9000)};
+ const openAlert=x=>{setAlerts(a=>a.filter(y=>y.id!==x.id));if(x.sp){const k=kindOf(x.sp),tb=Object.keys(TABK).find(z=>TABK[z]===k);if(tb&&okK.includes(k)){setTab(tb);if(k==='tbl'){if(x.tn)setTf(x.tn)}else if(k!=='eco')setSel(x.sp)}}};
+ const enableNotif=async()=>{unlockAudio();if(!notifOK())return;try{const r=await new Promise(res=>{const p=Notification.requestPermission(res);if(p&&p.then)p.then(res,()=>res('default'))});setNp(r);if(r==='granted'){await regSW();syncPush(true);chime();pushAlert(NTITLE,t.nTestBody,null);showSys(NTITLE,t.nTestBody,'cafe-test',lang)}}catch(e){}};
+ const testNotif=()=>{unlockAudio();chime();pushAlert(NTITLE,t.nTestBody,null);showSys(NTITLE,t.nTestBody,'cafe-test',lang)};
+ useEffect(()=>{regSW();const f=()=>{if(document.visibilityState==='visible'){clearTitle();unlockAudio();if(notifOK())setNp(Notification.permission)}};document.addEventListener('visibilitychange',f);window.addEventListener('focus',f);return()=>{document.removeEventListener('visibilitychange',f);window.removeEventListener('focus',f)}},[]);
+ /* smart routing: each device filters by ITS OWN user's space categories (kRef), so an operator is only alerted for categories they may manage (admins get all). Own bookings are already in __lastSnap, so the device that created a booking never alerts for it. */
+ useEffect(()=>{const st=store();if(!st||!st.onChanged)return;const t0=Date.now(),seen=new Set();
+  return st.onChanged(p=>{if(!p||!Array.isArray(p.bookings)||Date.now()-t0<2500)return;
+   const cur=new Set(((window.__lastSnap&&window.__lastSnap.bookings)||[]).map(b=>b.id));
+   const fresh=p.bookings.filter(b=>b&&b.id!=null&&!cur.has(b.id)&&!seen.has(b.id)&&!b.deleted&&!b.h&&b.status==='pending'&&kRef.current(b.space));
+   if(!fresh.length)return;fresh.forEach(b=>seen.add(b.id));
+   const lg=nRef.current.lang,spn2=b=>{const x=SPALL.find(y=>y.id===b.space);return x?x.ar+' / '+x.en:''};
+   const body=fresh.length>3?nRef.current.t.nMany.split('{n}').join(fresh.length):fresh.map(b=>{const tb=isTbl(b),tl=pcsOf(b),tn=tl.join(', ');return spn2(b)+(tb&&tl.length?' · '+(tl.length>1?'طاولات ':'طاولة ')+tn+' / '+(tl.length>1?'Tables ':'Table ')+tn:'')+'\n'+'العميل / Customer: '+(b.name||'-')+(b.start?'  ·  '+(tb&&b.date?b.date+' ':'')+b.start:'')}).join('\n\n');
+   chime();bumpTitle(fresh.length);pushAlert(NTITLE,body,fresh.length===1?fresh[0].space:null,fresh.length===1&&isTbl(fresh[0])?pcsOf(fresh[0])[0]:0);
+   if((document.visibilityState!=='visible'||!document.hasFocus())&&pushRef.current!=='on')showSys(NTITLE,body,fresh.length===1?'cafe-b-'+fresh[0].id:'cafe-b-'+Date.now(),lg)})},[]);
+ const loc=ar?'ar-IQ':'en-GB';
+ const adm=me.role==='admin',P=adm?{canAdd:1,canComplete:1,canCancel:1,canDelete:1,canViewFinancials:1}:(okK.length?(me.permissions||{}):{}),can=k=>!!P[k],viewOnly=!adm&&!(P.canAdd||P.canComplete||P.canCancel||P.canDelete),deny=()=>toast(t.noPerm,'cancelled'),okStatus=s=>s==='done'?can('canComplete'):s==='cancelled'?can('canCancel'):(can('canComplete')||can('canCancel')),canEdit=can('canAdd')||can('canComplete');
+ useEffect(()=>{if((tab==='fin'&&!can('canViewFinancials'))||(tab==='admin'&&!adm)||(TABK[tab]&&!okK.includes(TABK[tab])))setTab('overview')},[tab,okKey]);
+ useEffect(()=>{if(spf&&!kOk(spf))setSpf('');if(lf&&!kOk(lf))setLf('');if(sel&&!kOk(sel))setSel(null)},[okKey]);
+ const[secs,setSecs]=useState([]),[newSec,setNewSec]=useState('');useEffect(()=>{if(adm&&menu)window.cafeApi.listSections().then(setSecs).catch(()=>{})},[menu]);
+ const savedTxt=saveInfo.st==='error'?t.saveFail:saveInfo.st==='saving'?t.saving:t.savedLocal,savedCls=saveInfo.st==='error'?SC.rose:saveInfo.st==='saving'?SC.amber:SC.emerald;
+ const fmtT=s=>{const[h,m]=s.split(':').map(Number);return new Date(2000,0,1,h,m).toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit',hour12:true})};
+ const fmtD=s=>new Date(s+'T00:00').toLocaleDateString(loc,{weekday:'short',day:'numeric',month:'short'});
+ const fmtDur=(s,e)=>{const d=durM(s,e),h=Math.floor(d/60),m=d%60;return (h?h+t.h+' ':'')+(m?m+t.m:'')};
+ const setStatus=(id,status)=>{if(!okStatus(status))return deny();toast(t.tStatus+' · '+t[status],status);const go=()=>setData(d=>{const n=d.map(b=>b.id===id?{...b,status,...(status==='done'?{paid:true}:{})}:b);try{localStorage.setItem(KEY,JSON.stringify(n))}catch(e){}return n});if(status==='done'&&sf!=='done')leave([id],go);else go()};
+ const togglePaid=b=>{if(!canEdit)return deny();toast(t.tPaid);setData(d=>d.map(x=>x.id===b.id?{...x,paid:!isPaid(b)}:x))};
+ const money=n=>n.toLocaleString(loc)+' '+t.iqd;
+ const extend=(b,m,e)=>{if(e&&e.stopPropagation)e.stopPropagation();if(!canEdit)return deny();
+  const x=(mins(b.end)+m)%1440,ne=String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+  const nb={...b,end:ne},k=kindOf(b.space),bp=pcsOf(b);
+  const rg=(a,z)=>{const s=mins(a);let w=mins(z);if(w<=s)w+=1440;return[s,w]};
+  const cl=data.filter(o=>{if(o.id===b.id||o.space!==b.space||o.date!==b.date||o.status==='cancelled'||o.deleted)return false;const op=pcsOf(o);if(!(k==='room'||!bp.length||!op.length||op.some(n=>bp.includes(n))))return false;const[s1,e1]=rg(nb.start,nb.end),[s2,e2]=rg(o.start,o.end);return s1<e2&&s2<e1});
+  const go=()=>{toast(t.tExt);setData(d=>{const n=d.map(y=>y.id===b.id?{...y,end:ne}:y);try{localStorage.setItem(KEY,JSON.stringify(n))}catch(err){}return n})};
+  if(cl.length)setDlg({msg:t.extendConflict+' '+cl.map(o=>o.name+' ('+o.start+'–'+o.end+')').join('، '),ok:t.extendAnyway,fn:go});else go()};
+ const tog=(k,l)=><label className="flex items-center justify-between gap-3 rounded-xl border border-[#1E3A5F] bg-[#132540] px-3 py-2.5 text-sm text-slate-200 cursor-pointer mb-2"><span>{l}</span><input type="checkbox" checked={!!settings[k]} onChange={e=>setSettings(s=>({...s,[k]:e.target.checked}))} className="w-4 h-4 accent-sky-500"/></label>;
+ const exportBackup=async()=>{const d=new Date(),p=x=>String(x).padStart(2,'0');const stamp=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes());const payload={app:'cybercafe',version:1,exportedAt:d.toISOString(),lang,bookings:data,rates,settings,ui};const text=JSON.stringify(payload,null,2),fname='cyber-cafe-backup-'+stamp+'.json';const done=m=>{setMsg(m);if(m)toast(m)};try{const st=store();if(st&&st.exportBackup){const r=await st.exportBackup(fname,text);if(r&&r.canceled)return;done(r&&r.ok?t.exported:t.dlUnavailable);return}const dl=window.claude&&window.claude.use&&await window.claude.use('downloads');if(dl){await dl.save({filename:fname,data:text});done(t.exported);return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);done(t.exported)}catch(err){done(err&&err.code==='declined'?'':t.dlUnavailable)}};
+ const onImport=e=>{if(!adm)return;const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;const r=new FileReader();r.onerror=()=>setMsg(t.badFile);r.onload=()=>{try{const o=JSON.parse(r.result);const T=/^\d{2}:\d{2}$/;const ok=o&&o.app==='cybercafe'&&Array.isArray(o.bookings)&&o.bookings.every(b=>b&&b.id!=null&&typeof b.name==='string'&&SPACES.some(s=>s.id===b.space)&&T.test(b.start)&&T.test(b.end)&&/^\d{4}-\d{2}-\d{2}$/.test(b.date)&&['pending','done','cancelled'].includes(b.status));if(!ok)throw 0;const rr=o.rates||{},ss=o.settings||{};const nr=Object.fromEntries(['room','sec','eco','cin'].map(k=>[k,Math.max(0,+rr[k]||DR[k])]));const ns={warnMin:Math.min(60,Math.max(1,+ss.warnMin||15)),sound:!!ss.sound,visual:ss.visual!==false,compact:!!ss.compact};setShowRates(false);setDlg({msg:t.confirmImport.replace('{n}',o.bookings.length),ok:t.importOk,fn:()=>{setData(o.bookings);setRates(nr);setSettings(ns);if(o.lang==='ar'||o.lang==='en')setLang(o.lang);try{localStorage.setItem(KEY,JSON.stringify(o.bookings));localStorage.setItem(MK,'1');localStorage.setItem(HK,'1')}catch(err){}setSelIds([]);setSel(null);setMsg(t.imported);toast(t.imported)}})}catch(err){setMsg(t.badFile);toast(t.badFile)}};r.readAsText(file)};
+ const ext=(b,big)=>b.status==='cancelled'||isTbl(b)?null:<>{[[30,t.plus30],[60,t.plus60]].map(([m,l])=><button key={m} onClick={e=>extend(b,m,e)} disabled={!canEdit} className={`opt rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 font-semibold hover:bg-cyan-500/20 ${big?'px-3 py-2 text-sm':'px-2 py-1 text-xs'}`}>{l}</button>)}</>;
+ const toggleSel=id=>setSelIds(s=>s.includes(id)?s.filter(i=>i!==id):[...s,id]);
+ const bulkDone=()=>{if(!can('canComplete'))return deny();toast(t.tStatus+' · '+t.done,'done');const ids=selIds;leave(sf==='done'?[]:ids,()=>setData(d=>{const n=d.map(b=>ids.includes(b.id)?{...b,status:'done',paid:true}:b);try{localStorage.setItem(KEY,JSON.stringify(n))}catch(e){}return n}));setSelIds([])};
+ const bulkDel=()=>!can('canDelete')?deny():setDlg({msg:t.confirmBulk.replace('{n}',selIds.length),ok:t.del,fn:()=>{const ids=selIds;leave(ids,()=>{setData(d=>{const n=d.map(b=>ids.includes(b.id)?{...b,deleted:true,deletedAt:Date.now()}:b);try{localStorage.setItem(KEY,JSON.stringify(n))}catch(e){}return n});toast(t.tDeleted)});setSelIds([])}});
+ const cost=b=>costOf(b,rates);
+ const del=(id,e)=>{if(e&&e.stopPropagation)e.stopPropagation();if(!can('canDelete'))return deny();setDlg({msg:t.confirmDel,ok:t.del,fn:()=>{setDetail(null);leave([id],()=>{setData(d=>{const n=d.map(b=>b.id===id?{...b,deleted:true,deletedAt:Date.now()}:b);try{localStorage.setItem(KEY,JSON.stringify(n))}catch(err){}return n});setSelIds(s=>s.filter(i=>i!==id));toast(t.tDeleted)})}})};
+ const copy=async(b)=>{try{await navigator.clipboard.writeText(b.phone)}catch(e){}setCopied(b.id);setTimeout(()=>setCopied(null),1500)};
+ const td=today(),onBoard=b=>!b.h&&!b.deleted&&(b.status==='pending'||b.date>=td); /* board/counters: pending bookings + today's & upcoming ones; completed/cancelled bookings of past days reset at midnight (still in the Log) */
+ const filter=list=>list.filter(b=>onBoard(b)).filter(b=>!b.h&&!b.deleted&&(sf==='all'||b.status===sf)&&(b.status!=='done'||sf==='done')&&(tab!=='overview'||!spf||b.space===spf)&&(tab!=='eco'||!pcf||pcsOf(b).includes(pcf))&&(tab!=='tables'||!tf||pcsOf(b).includes(tf))&&(!df||b.date===df)&&(!q||(b.name+b.phone).toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+ const stats=useMemo(()=>(data=>({total:data.length,pending:data.filter(b=>b.status==='pending').length,done:data.filter(b=>b.status==='done').length,cancelled:data.filter(b=>b.status==='cancelled').length,unpaid:data.filter(b=>b.status!=='cancelled'&&!isPaid(b)).reduce((s,b)=>s+costOf(b,rates),0),paid:data.filter(b=>b.status!=='cancelled'&&isPaid(b)).reduce((s,b)=>s+costOf(b,rates),0)}))(data.filter(onBoard)),[data,rates,td]);
+
+ const Badge=({s,d})=>d?<span key={s+'d'} className={`pop inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-dashed text-xs font-medium whitespace-nowrap ${SC[ST[s].c]}`}><I n="trash" s={12}/>{t.deleted} · {t[s]}</span>:<span key={s} className={`pop inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium ${SC[ST[s].c]}`}><I n={ST[s].i} s={12}/>{t[s]}</span>;
+ const sBtn=(b,k)=><button type="button" key={k} data-status={k} title={t[k]} aria-label={t[k]} aria-pressed={b.status===k} disabled={!okStatus(k)} onClick={e=>{e.stopPropagation();e.preventDefault();setStatus(b.id,k)}} className={`opt p-1.5 rounded-lg border ${b.status===k?SC[ST[k].c]+' ring-1 ring-current':'border-[#1E3A5F] text-slate-400 hover:text-white hover:bg-[#1E3A5F]'}`}><I n={ST[k].i}/></button>;
+ const StatusBtns=({b})=><div className="flex gap-1.5">{sBtn(b,'pending')}{sBtn(b,'done')}{sBtn(b,'cancelled')}</div>;
+
+ const Card=({b,i=0})=>{const s=sp(b.space),tb=isTbl(b),im=imgsOf(b);return <div data-bid={b.id} data-st={b.status} style={{animationDelay:Math.min(i,8)*45+'ms'}} onClick={()=>setDetail(b)} className={`opt card-in relative overflow-hidden cursor-pointer rounded-xl bg-[#132540] border border-[#2A4A75] shadow-md shadow-black/30 hover:border-sky-400 hover:shadow-lg hover:shadow-sky-900/40 ${settings.compact?'p-2.5 text-[13px]':'p-4'} ${selIds.includes(b.id)?'glow bg-[#16305a] ':''}${b.status==='cancelled'?'opacity-60':''}`}>
+  <div className="flex items-start justify-between gap-2">
+   <div className="min-w-0"><div className="font-semibold text-white truncate flex items-center gap-1.5"><input type="checkbox" checked={selIds.includes(b.id)} onClick={e=>e.stopPropagation()} onChange={()=>toggleSel(b.id)} className="w-4 h-4 accent-sky-500 shrink-0 cursor-pointer"/><I n="user" s={14}/>{b.name}</div>
+    {(!tb||b.phone)&&<div className="text-sm text-slate-400 flex items-center gap-1.5 mt-0.5" dir="ltr"><I n="phone" s={13}/>{b.phone}</div>}</div>
+   {Badge({s:b.status})}</div>
+  <div className="mt-3 flex flex-wrap gap-2 text-xs">
+   <span className="px-2 py-1 rounded-md bg-sky-500/15 text-sky-300 inline-flex items-center gap-1"><I n={tb?'table':solo(s.k)?'door':'monitor'} s={12}/>{s[lang]}{(kindOf(b.space)==='sec'||tb)&&pcsOf(b).length?' | '+pcsText(b):pcsOf(b).length?' · ×'+pcsOf(b).length:''}</span>
+   <span className="px-2 py-1 rounded-md bg-[#0F1D32] text-slate-300 inline-flex items-center gap-1"><I n="clock" s={12}/>{tb?fmtT(b.start):<>{fmtT(b.start)} – {fmtT(b.end)} · {fmtDur(b.start,b.end)}</>}</span>
+   <span className="px-2 py-1 rounded-md bg-[#0F1D32] text-slate-400">{fmtD(b.date)}</span>
+   {!tb&&<span className={`px-2 py-1 rounded-md ${b.type==='vip'?'bg-yellow-500/15 text-yellow-300':'bg-[#0F1D32] text-slate-300'}`}>{t[b.type]}</span>}{im.length>0&&<span className="px-2 py-1 rounded-md bg-[#0F1D32] text-sky-300 inline-flex items-center gap-1"><I n="image" s={12}/>{im.length}</span>}{!tb&&<button onClick={e=>{e.stopPropagation();togglePaid(b)}} className={`px-2 py-1 rounded-md border ${isPaid(b)?SC.emerald:SC.amber}`}>{can('canViewFinancials')&&<><span key={cost(b)} className="bump">{money(cost(b))}</span> · </>}{isPaid(b)?t.paid:t.unpaid}</button>}<Countdown b={b} t={t} cfg={settings}/></div>
+  {!tb&&pcsOf(b).length>0&&<div className="mt-2 flex flex-wrap gap-1">{pcsOf(b).map(n=><span key={n} className="px-1.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/30 text-sky-300 text-[11px] font-mono">{pcLabel(n,kindOf(b.space))}</span>)}</div>}
+  {!settings.compact&&<p className="mt-2 text-sm text-slate-300 line-clamp-2">{b.req}</p>}
+  {!settings.compact&&im.length>0&&<div className="mt-2" onClick={e=>e.stopPropagation()}><Thumbs list={im.slice(0,4)} size="w-11 h-11" onOpen={setZoom} t={t}/></div>}
+  <div className="mt-3 flex items-center justify-between">{StatusBtns({b})}
+   <div className="flex gap-1.5" onClick={e=>e.stopPropagation()}>
+    {ext(b)}{b.phone&&<button onClick={()=>copy(b)} className="p-1.5 rounded-lg text-slate-400 hover:text-sky-300 hover:bg-[#1E3A5F]" title={t.copy}>{copied===b.id?<I n="check"/>:<I n="copy"/>}</button>}
+    <button disabled={!canEdit} onClick={()=>setForm(b)} className="p-1.5 rounded-lg text-slate-400 hover:text-sky-300 hover:bg-[#1E3A5F]"><I n="edit"/></button>
+    <button disabled={!can('canDelete')} onClick={e=>del(b.id,e)} className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-[#1E3A5F]"><I n="trash"/></button></div></div></div>};
+
+ const Filters=({ov})=><div className="flex flex-col lg:flex-row gap-3 mb-4">
+  <div className="relative flex-1"><span className={`absolute top-1/2 -translate-y-1/2 text-slate-500 ${ar?'right-3':'left-3'}`}><I n="search"/></span>
+   <input value={q} onChange={e=>setQ(e.target.value)} placeholder={t.search} className={`w-full bg-[#132540] border border-[#1E3A5F] rounded-xl py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 ${ar?'pr-10 pl-3':'pl-10 pr-3'}`}/></div>
+  <div className="flex flex-wrap gap-2 items-center">
+   {['all','pending','done','cancelled'].map(s=><button key={s} onClick={()=>setSf(s)} className={`opt px-3 py-2 rounded-xl text-sm border ${sf===s?'bg-[#2563EB] border-sky-300 text-white glow':'bg-[#132540] border-[#1E3A5F] text-slate-300 hover:border-sky-500'}`}>{t[s]}</button>)}
+   <input type="date" value={df} onChange={e=>setDf(e.target.value)} className="bg-[#132540] border border-[#1E3A5F] rounded-xl px-3 py-2 text-sm text-white"/>
+   {df&&<button onClick={()=>setDf('')} className="text-xs text-sky-300 underline">{t.allDates}</button>}
+   {ov&&<select value={spf} onChange={e=>setSpf(e.target.value)} className="bg-[#132540] border border-[#1E3A5F] rounded-xl px-3 py-2 text-sm text-white"><option value="">{t.space}: {t.all}</option>{[['room',t.rooms],['sec',t.sections],['eco',t.eco],['cin',t.cinema],['tbl',t.tables]].filter(([k])=>SPACES.some(s=>s.k===k)).map(([k,l])=><optgroup key={k} label={l}>{SPACES.filter(s=>s.k===k).map(s=><option key={s.id} value={s.id}>{s[lang]}</option>)}</optgroup>)}</select>}</div></div>;
+
+ const List=({list})=>{const ids=list.map(b=>b.id),allOn=ids.length>0&&ids.every(i=>selIds.includes(i));return list.length?<div><label className="flex items-center gap-2 mb-3 text-sm text-slate-300 cursor-pointer w-fit"><input type="checkbox" checked={allOn} onChange={()=>setSelIds(s=>allOn?s.filter(i=>!ids.includes(i)):[...new Set([...s,...ids])])} className="w-4 h-4 accent-sky-500"/>{t.selectAll} ({list.length})</label><div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{list.map((b,i)=><React.Fragment key={b.id}>{Card({b,i})}</React.Fragment>)}</div></div>:<div className="text-center text-slate-500 py-14 border border-dashed border-[#1E3A5F] rounded-xl">{t.none}</div>};
+
+ const SpaceView=({kind})=>{
+  const list=SPACES.filter(s=>s.k===kind);const cur=sel&&sp(sel)&&sp(sel).k===kind?sel:(kind==='cin'?list[0].id:null);
+  return <div>
+   <p className="text-slate-400 text-sm mb-3">{kind==='room'?t.roomsHint:kind==='cin'?t.cinHint:t.secHint}</p>
+   <div className={`grid grid-cols-1 sm:grid-cols-3 ${list.length>5?'lg:grid-cols-6':list.length>3?'lg:grid-cols-5':''} gap-3 mb-5`}>{list.map(s=>{const bs=data.filter(b=>b.space===s.id&&onBoard(b));const act=bs.filter(b=>b.status==='pending').length;
+    const lv=live(s.id);return <button key={s.id} data-live={lv} onClick={()=>setSel(s.id)} className={`opt live-card relative overflow-hidden text-start rounded-xl p-4 border ${cur===s.id?'bg-[#2563EB]/20 border-sky-400 glow':'bg-[#132540] border-[#1E3A5F] hover:border-sky-500 hover:shadow-lg hover:shadow-sky-900/30'}`}>
+     <div className="flex items-center gap-2 text-sky-300"><I n={solo(kind)?'door':'monitor'} s={20}/><span className="font-semibold text-white">{s[lang]}</span></div>
+     <div className="mt-2 text-sm text-slate-400">{bs.length} {t.bookings}</div>
+     <div className="mt-1 text-xs text-amber-300">{act} {t.pending}</div><div className="live-row"><span className="live-dot"/>{lv==='busy'?t.busy:lv==='soon'?t.later:t.free}</div>{kind==='sec'&&<div className="mt-2 flex gap-1">{[1,2,3,4,5].map(n=>{const on=bs.filter(b=>b.date===(df||today())&&b.status!=='cancelled'&&pcsOf(b).includes(n));const c=on.some(b=>b.status==='pending')?'bg-amber-400':on.length?'bg-emerald-400':'bg-slate-600';return <span key={n} title={pcLabel(n,'sec')} className={`w-5 h-5 rounded text-[10px] font-bold flex items-center justify-center text-[#09111E] transition-colors duration-500 ${c}`}>{n}</span>})}</div>}</button>})}</div>
+   {cur?<div key={cur} className="panel"><div className="flex items-center justify-between mb-3"><h2 className="text-lg font-semibold text-white">{spn(cur)}</h2>
+     <button onClick={()=>setForm({space:cur})} className="px-3 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-500 text-white text-sm flex items-center gap-1.5"><I n="plus"/>{t.newB}</button></div>
+     {Filters({})}{List({list:filter(data.filter(b=>b.space===cur))})}</div>
+    :<div className="text-center text-slate-500 py-10">{t.pickSpace}</div>}</div>};
+
+ const EcoView=()=>{const day=df||today();const e=SPACES.find(s=>s.k==='eco');const all=data.filter(b=>b.space===e.id&&!b.deleted);
+  return <div><p className="text-slate-400 text-sm mb-2">{t.ecoHint} · {money(rates.eco)} {t.perHr}</p>
+   <div className="flex flex-wrap gap-3 text-xs mb-3 text-slate-400"><span className="text-amber-300">■ {t.pending}</span><span className="text-emerald-300">■ {t.done}</span><span>■ {t.free}</span><span>· {fmtD(day)}</span></div>
+   <div className="grid grid-cols-4 sm:grid-cols-8 gap-2 mb-5">{Array.from({length:32},(_,i)=>i+1).map(n=>{const bs=all.filter(b=>pcsOf(b).includes(n)&&b.date===day&&b.status!=='cancelled');const c=bs.some(b=>b.status==='pending')?'amber':bs.length?'emerald':null;
+    return <button key={n} onClick={()=>setPcf(pcf===n?0:n)} className={`opt py-2 rounded-lg border text-xs font-semibold ${pcf===n?'glow font-bold ':''}${c?SC[c]:'bg-[#132540] border-[#1E3A5F] text-slate-300 hover:border-sky-500'}`}>{String(n).padStart(2,'0')}</button>})}</div>
+   <div className="flex items-center justify-between mb-3"><h2 className="text-lg font-semibold text-white">{e[lang]}{pcf?' · '+pcLabel(pcf):''}</h2><button onClick={()=>setForm({space:e.id,pcs:pcf?[pcf]:[]})} className="px-3 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-500 text-white text-sm flex items-center gap-1.5"><I n="plus"/>{t.newB}</button></div>
+   {Filters({})}{List({list:filter(all)})}</div>};
+ const TablesView=()=>{const day=df||today();const e=SPACES.find(s=>s.k==='tbl');if(!e)return null;const all=data.filter(b=>b.space===e.id&&!b.deleted);
+  return <div><p className="text-slate-400 text-sm mb-2">{t.tblHint}</p>
+   <div className="flex flex-wrap gap-3 text-xs mb-3 text-slate-400"><span className="text-amber-300">■ {t.pending}</span><span className="text-emerald-300">■ {t.done}</span><span>■ {t.free}</span><span>· {fmtD(day)}</span></div>
+   <div className="grid grid-cols-5 sm:grid-cols-9 gap-2 mb-5">{Array.from({length:TBLN},(_,i)=>i+1).map(n=>{const bs=all.filter(b=>pcsOf(b).includes(n)&&b.date===day&&b.status!=='cancelled');const c=bs.some(b=>b.status==='pending')?'amber':bs.length?'emerald':null;
+    return <button key={n} onClick={()=>setTf(tf===n?0:n)} title={pcLabel(n,'tbl')} className={`opt py-1.5 rounded-lg border font-semibold leading-tight ${tf===n?'glow font-bold ':''}${c?SC[c]:'bg-[#132540] border-[#1E3A5F] text-slate-300 hover:border-sky-500'}`}><div className="text-[10px] font-normal opacity-70">{t.table}</div><div className="text-sm">{n}</div></button>})}</div>
+   <div className="flex items-center justify-between mb-3"><h2 className="text-lg font-semibold text-white">{e[lang]}{tf?' · '+pcLabel(tf,'tbl'):''}</h2><button disabled={!can('canAdd')} onClick={()=>setForm({space:e.id,pcs:tf?[tf]:[]})} className="px-3 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-500 text-white text-sm flex items-center gap-1.5"><I n="plus"/>{t.newB}</button></div>
+   {Filters({})}{List({list:filter(all)})}</div>};
+ const LogView=()=>{const nq=s=>String(s).toLowerCase().replace(/\s+/g,''),hay=b=>{const x=SPACES.find(y=>y.id===b.space);return nq([b.name,b.phone,x.en,x.ar,b.status,t[b.status],b.deleted?'deleted '+t.deleted:'',b.date,fmtD(b.date)].join('|'))};const rows=data.filter(b=>(!lf||b.space===lf)&&(!ls||(ls==='deleted'?b.deleted:!b.deleted))&&(!fd||b.date===fd)&&(!lq.trim()||hay(b).includes(nq(lq)))).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start)),tot=rows.filter(b=>b.status==='done').reduce((s,b)=>s+cost(b),0);const shown=rows.slice(0,120),ids=shown.map(b=>b.id),allOn=ids.length>0&&ids.every(i=>logSel.includes(i)),hc=data.filter(b=>b.deleted||b.date<today()).length;const purge=(list,m,ok)=>!can('canDelete')?deny():setDlg({msg:m,ok:ok||t.del,fn:()=>{const rm=new Set(list);setData(d=>{const n=d.filter(b=>!rm.has(b.id));try{localStorage.setItem(KEY,JSON.stringify(n));localStorage.setItem(HK,'1');localStorage.setItem(MK,'1')}catch(e){}return n});setLogSel([]);setDetail(null);toast(t.tPurged)}});
+  return <div><div className='flex flex-wrap items-end justify-between gap-2 mb-3'><div><h2 className='text-lg font-semibold text-white'>{t.log}</h2><p className='text-xs text-slate-400'>{t.logHint}</p></div><div className='text-end'><div className='text-xs text-slate-400'>{rows.length} {t.bookings}</div>{can('canViewFinancials')&&<>{fd&&<div className='text-xs text-slate-400 mt-1'>{t.dayRev} · {fmtD(fd)}</div>}<div key={tot+lf+fd+lq+ls} className='bump text-lg font-bold text-emerald-300'>{money(tot)}</div></>}</div></div>
+   <div className='flex flex-col lg:flex-row gap-3 mb-3'><div className='relative flex-1'><span className={`absolute top-1/2 -translate-y-1/2 text-slate-500 ${ar?'right-3':'left-3'}`}><I n="search"/></span><input value={lq} onChange={e=>setLq(e.target.value)} placeholder={t.searchLog} className={`w-full bg-[#132540] border border-[#1E3A5F] rounded-xl py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 ${ar?'pr-10 pl-3':'pl-10 pr-3'}`}/></div><div className='flex flex-wrap items-center gap-2'><input type="date" value={fd} onChange={e=>setFd(e.target.value)} className="bg-[#132540] border border-[#1E3A5F] rounded-xl px-3 py-2 text-sm text-white"/>{fd&&<button onClick={()=>setFd('')} className='opt px-3 py-2 rounded-xl border border-sky-400/60 text-sky-300 text-sm hover:bg-sky-400/10'>{t.showAll}</button>}</div></div>
+   <div className='flex flex-wrap gap-2 mb-4'>{[['',t.allRooms],...SPACES.map(s=>[s.id,s[lang]])].map(([id,l])=><button key={id||'all'} onClick={()=>setLf(id)} className={`opt px-3 py-2 rounded-xl text-sm border ${lf===id?'bg-[#2563EB] border-sky-300 text-white glow':'bg-[#132540] border-[#1E3A5F] text-slate-300 hover:border-sky-500'}`}>{l}</button>)}</div>
+   <div className='flex gap-2 mb-3'>{[['',t.all],['active',t.active],['deleted',t.deleted]].map(([id,l])=><button key={id||'a'} onClick={()=>setLs(id)} className={`opt px-3 py-1.5 rounded-xl text-xs border ${ls===id?'bg-[#2563EB]/30 border-sky-300 text-white':'bg-[#132540] border-[#1E3A5F] text-slate-300 hover:border-sky-500'}`}>{l}</button>)}</div>
+   <div className='flex flex-wrap items-center gap-2 mb-3'><label className='flex items-center gap-2 text-sm text-slate-300 cursor-pointer'><input type='checkbox' checked={allOn} onChange={()=>setLogSel(s=>allOn?s.filter(i=>!ids.includes(i)):[...new Set([...s,...ids])])} className='w-4 h-4 accent-sky-500'/>{t.selectAll} ({shown.length})</label>{logSel.length>0&&<><span className='px-2.5 py-1 rounded-full bg-[#2563EB] text-white text-xs font-semibold'>{logSel.length} {t.selected}</span><button disabled={!can('canDelete')} onClick={()=>purge(logSel,t.confirmLogDel.replace('{n}',logSel.length))} className='opt px-3 py-1.5 rounded-xl border text-sm flex items-center gap-1.5 bg-rose-500/15 text-rose-300 border-rose-500/40 hover:bg-rose-500/25'><I n="trash"/>{t.delLogSel}</button></>}<span className='flex-1'/><button disabled={!hc||!can('canDelete')} onClick={()=>purge(data.filter(b=>b.deleted||b.date<today()).map(b=>b.id),t.confirmClearHist.replace('{n}',hc),t.clearHist)} className='opt px-3 py-1.5 rounded-xl border text-sm flex items-center gap-1.5 border-rose-500/40 text-rose-300 hover:bg-rose-500/10 disabled:opacity-40'><I n="reset"/>{t.clearHist} ({hc})</button></div>
+   {rows.length?<div className='grid gap-2'>{shown.map((b,i)=><div key={b.id} onClick={()=>setDetail(b)} style={{animationDelay:Math.min(i,10)*28+'ms'}} className={`opt card-in cursor-pointer grid grid-cols-2 sm:grid-cols-[1.4fr_1.5fr_auto_auto] items-center gap-x-4 gap-y-1.5 rounded-xl bg-[#132540] border ${b.deleted?'border-dashed border-slate-500':'border-[#1E3A5F]'} hover:border-sky-400/70 px-4 py-2.5 text-sm ${b.status==='cancelled'||b.deleted?'opacity-75':''}${logSel.includes(b.id)?' glow':''}`}><div className='min-w-0 flex items-start gap-2'><input type='checkbox' checked={logSel.includes(b.id)} onClick={e=>e.stopPropagation()} onChange={()=>setLogSel(s=>s.includes(b.id)?s.filter(i=>i!==b.id):[...s,b.id])} className='w-4 h-4 mt-1 accent-sky-500 shrink-0 cursor-pointer'/><div className='min-w-0'><div className='font-semibold text-white truncate flex items-center gap-1.5'>{sp(b.space)[lang]}{isTbl(b)?(pcsOf(b).length?' · '+pcsText(b):''):pcsOf(b).length?' · ×'+pcsOf(b).length:''}{imgsOf(b).length>0&&<span className='text-sky-300'><I n="image" s={12}/></span>}</div><div className='text-xs text-slate-400 truncate'>{b.name}{b.phone?<> · <bdi dir="ltr">{b.phone}</bdi></>:null}</div></div></div><div className='text-xs text-slate-300 text-end sm:text-start'>{fmtD(b.date)}<div className='text-slate-400'>{isTbl(b)?fmtT(b.start):<>{fmtT(b.start)} – {fmtT(b.end)} · {fmtDur(b.start,b.end)}</>}</div></div><div>{Badge({s:b.status,d:b.deleted})}</div><div className={`text-end font-semibold ${b.status==='done'?'text-emerald-300':'text-slate-400'}`}>{b.status==='cancelled'||isTbl(b)||!can('canViewFinancials')?'—':money(cost(b))}</div></div>)}</div>:<div className='text-center text-slate-500 py-14 border border-dashed border-[#1E3A5F] rounded-xl'>{t.none}</div>}</div>};
+ const FinView=()=>{const nw=new Date(),mo=new Date(nw.getFullYear(),nw.getMonth()+fm,1),Y=mo.getFullYear(),M=mo.getMonth(),dim=new Date(Y,M+1,0).getDate(),lead=mo.getDay(),key=d=>Y+'-'+String(M+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),kf=n=>n>=1000?(Math.round(n/100)/10)+'k':String(n);
+  const rev={};data.forEach(b=>{if(b.status==='done')rev[b.date]=(rev[b.date]||0)+cost(b)});
+  const days=Array.from({length:dim},(_,i)=>key(i+1)),mTot=days.reduce((s,k)=>s+(rev[k]||0),0),mx=Math.max(1,...days.map(k=>rev[k]||0));
+  const sd=fd||today(),dayB=data.filter(b=>b.date===sd).sort((a,b)=>a.start.localeCompare(b.start)),dn=dayB.filter(b=>b.status==='done'),dTot=dn.reduce((s,b)=>s+cost(b),0),byRoom=SPACES.map(s=>[s,dn.filter(b=>b.space===s.id).reduce((a,b)=>a+cost(b),0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  const nb='opt w-9 h-9 rounded-xl border border-[#1E3A5F] bg-[#132540] text-sky-300 hover:border-sky-400 text-lg leading-none';
+  return <div className='grid lg:grid-cols-[1.45fr_1fr] gap-5'><div>
+   <div className='flex items-center justify-between mb-3'><div><h2 className='text-lg font-semibold text-white'>{t.fin}</h2><p className='text-xs text-slate-400'>{t.finHint}</p></div><div className='flex items-center gap-2'><button onClick={()=>setFm(fm-1)} className={nb}>{ar?'›':'‹'}</button><div className='min-w-[120px] text-center text-sm text-white font-medium'>{mo.toLocaleDateString(loc,{month:'long',year:'numeric'})}</div><button onClick={()=>setFm(fm+1)} className={nb}>{ar?'‹':'›'}</button></div></div>
+   <div className='rounded-xl bg-[#132540] border border-[#1E3A5F] px-4 py-2.5 mb-3 flex items-center justify-between text-sm'><span className='text-slate-400'>{t.monthRev}</span><b key={mTot+'m'+fm} className='bump text-emerald-300'>{money(mTot)}</b></div>
+   <div className='grid grid-cols-7 gap-1.5 mb-1.5 text-center text-[11px] text-slate-500'>{Array.from({length:7},(_,i)=><div key={i}>{new Date(2024,0,7+i).toLocaleDateString(loc,{weekday:'short'})}</div>)}</div>
+   <div key={fm} className='panel grid grid-cols-7 gap-1.5'>{Array.from({length:lead},(_,i)=><div key={'e'+i}/>)}{days.map((k,i)=>{const v=rev[k]||0;return <button key={k} onClick={()=>setFd(k)} style={{backgroundColor:v?'rgba(45,212,191,'+(.07+.2*v/mx).toFixed(3)+')':'#132540'}} className={`opt rounded-lg border p-1.5 text-start min-h-[54px] sm:min-h-[68px] ${sd===k?'glow border-sky-300':k===today()?'border-sky-500/60':'border-[#1E3A5F]'}`}><div className='text-xs text-slate-300'>{i+1}</div>{v>0&&<div className='text-[10px] sm:text-xs font-semibold text-emerald-300 mt-0.5'>{kf(v)}</div>}</button>})}</div></div>
+   <div key={sd} className='panel self-start rounded-2xl bg-[#132540] border border-[#1E3A5F] p-4'>
+    <div className='flex items-center justify-between'><h3 className='font-semibold text-white'>{fmtD(sd)}</h3><span className='text-xs text-slate-400'>{dn.length} {t.counted}</span></div><div className='flex flex-wrap gap-2 mt-3'><button onClick={()=>setTab('log')} className='opt px-3 py-1.5 rounded-xl border border-sky-400/60 text-sky-300 text-xs hover:bg-sky-400/10 flex items-center gap-1.5'><I n="list" s={14}/>{t.openLog}</button>{fd&&<button onClick={()=>setFd('')} className='opt px-3 py-1.5 rounded-xl border border-[#1E3A5F] text-slate-300 text-xs hover:bg-[#1E3A5F]'>{t.showAll}</button>}</div>
+    <div className='text-xs text-slate-400 mt-2'>{t.dayRev}</div><div className='bump text-2xl font-bold text-emerald-300'>{money(dTot)}</div>
+    <div className='flex flex-wrap gap-2 text-xs mt-3'>{['pending','done','cancelled'].map(k=><span key={k} className={`px-2 py-0.5 rounded-full border ${SC[ST[k].c]}`}>{t[k]} {dayB.filter(b=>b.status===k).length}</span>)}{dayB.some(b=>b.deleted)&&<span className='px-2 py-0.5 rounded-full border border-dashed border-slate-500 text-slate-300'>{t.deleted} {dayB.filter(b=>b.deleted).length}</span>}</div>
+    {dayB.length===0?<div className='text-center text-slate-500 py-8 text-sm'>{t.noDay}</div>:<>
+    {byRoom.length>0&&<div className='mt-4'><div className='text-xs text-slate-400 mb-2'>{t.byRoom}</div>{byRoom.map(([s,v])=><div key={s.id} className='mb-2'><div className='flex justify-between text-xs mb-1'><span className='text-slate-300'>{s[lang]}</span><span className='text-emerald-300'>{money(v)}</span></div><div className='h-1.5 rounded-full bg-[#0F1D32] overflow-hidden'><div className='bar h-full rounded-full bg-gradient-to-r from-teal-500/70 to-sky-400/70' style={{width:(v/dTot*100)+'%'}}/></div></div>)}</div>}
+    <div className='mt-4 divide-y divide-[#1E3A5F] rounded-xl bg-[#0F1D32] border border-[#1E3A5F]'>{dayB.map(b=><div key={b.id} onClick={()=>setDetail(b)} className='opt cursor-pointer flex items-center justify-between gap-3 px-3 py-2 text-sm hover:bg-[#132540]'><div className='min-w-0'><div className='text-white truncate'>{sp(b.space)[lang]}</div><div className='text-xs text-slate-400'>{isTbl(b)?pcsText(b)+' · '+fmtT(b.start):<>{fmtT(b.start)} – {fmtT(b.end)}</>}</div></div><div className='text-end shrink-0'>{Badge({s:b.status,d:b.deleted})}<div className={`text-xs mt-1 ${b.status==='done'?'text-emerald-300':'text-slate-500'}`}>{b.status==='cancelled'||isTbl(b)?'—':money(cost(b))}</div></div></div>)}</div></>}</div></div>};
+ const tabs=[['overview','grid',t.overview],['rooms','door',t.rooms],['sections','monitor',t.sections],['eco','monitor',t.eco],['cinema','door',t.cinema],['tables','table',t.tables]].filter(([id])=>!TABK[id]||okK.includes(TABK[id]));
+ return <div className="min-h-screen text-slate-200 bg-[#09111E]">
+  <header className="sticky top-0 z-40 bg-[#0F1D32]/95 backdrop-blur border-b border-[#1E3A5F]">
+   <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <div className="flex items-center gap-3 min-w-0"><button onClick={()=>setMenu(true)} aria-label={t.menu} className="burger opt p-2.5 rounded-xl border border-[#1E3A5F] bg-[#132540] text-sky-300 hover:border-sky-400"><span/><span/><span/></button><div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] flex items-center justify-center text-white"><I n="monitor" s={20}/></div>
+     <div className="min-w-0"><h1 className="font-bold text-white leading-tight truncate">{t.title}</h1><p className="text-xs text-sky-300/80">{t.sub}</p></div></div>
+    <div className="flex items-center gap-2">
+     {viewOnly&&<span className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs whitespace-nowrap ${SC.amber}`}><I n="list" s={12}/>{t.viewOnly}</span>}<span title={t.workspace} dir='ltr' className='hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#1E3A5F] bg-[#132540] text-xs text-sky-200 whitespace-nowrap font-mono'><I n='grid' s={12}/>{me.section}{store()&&store().onChanged&&<span title={t.live} className='w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse'/>}</span><span title={t.savedLocal} className={`hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs whitespace-nowrap ${savedCls}`}><I n="check" s={12}/>{savedTxt}</span><button disabled={!can('canAdd')} onClick={()=>setForm({})} className="hidden sm:flex px-3 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-500 text-white text-sm items-center gap-1.5"><I n="plus"/>{t.newB}</button>
+     {np==='default'&&<button onClick={enableNotif} title={t.nEnable} aria-label={t.nEnable} className="opt p-2.5 rounded-xl border border-amber-400/60 bg-[#132540] text-amber-300 hover:border-amber-300"><I n="bell" s={18}/></button>}<button onClick={()=>{setMsg('');setShowRates(true)}} title={t.settings} aria-label={t.settings} className="opt p-2.5 rounded-xl border border-[#1E3A5F] bg-[#132540] text-sky-300 hover:border-sky-400"><I n="gear" s={18}/></button>
+     <button onClick={()=>setLang(ar?'en':'ar')} className="px-3 py-2 rounded-xl border border-sky-400/60 text-sky-300 hover:bg-sky-400/10 text-sm font-semibold flex items-center gap-1.5"><I n="globe"/>{ar?'English':'العربية'}</button></div></div>
+   <nav className="max-w-6xl mx-auto px-4 py-1 flex gap-2 overflow-x-auto">{tabs.map(([id,ic,l])=><button key={id} onClick={()=>setTab(id)} className={`opt px-4 py-2 my-1 text-sm flex items-center gap-1.5 rounded-xl border whitespace-nowrap ${tab===id?'border-[#38BDF8] bg-[#2563EB]/20 text-sky-200 glow':'border-[#1E3A5F] bg-[#132540] text-slate-400 hover:text-white hover:border-sky-500/70'}`}><I n={ic}/>{l}</button>)}</nav></header>
+  <main className="max-w-6xl mx-auto px-4 py-5 pb-24">
+   {!adm&&okK.length===0&&<div className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-200">{t.noSpaces}</div>}
+   {tab==='overview'&&<div className="panel">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">{[['total',t.total,'text-sky-300'],['pending',t.pending,'text-amber-300'],['done',t.done,'text-emerald-300'],['cancelled',t.cancelled,'text-rose-300']].map(([k,l,c])=>
+     <div key={k} className="rounded-xl bg-[#132540] border border-[#1E3A5F] p-4"><div key={stats[k]} className={`bump text-3xl font-bold ${c}`}>{stats[k]}</div><div className="text-xs text-slate-400 mt-1">{l}</div></div>)}</div>
+    {can('canViewFinancials')&&<div className="grid grid-cols-2 gap-3 mb-5"><div className="rounded-xl bg-[#132540] border border-emerald-500/40 shadow-md shadow-black/30 p-4"><div className="text-sm text-slate-400">{t.paidTotal}</div><div key={stats.paid} className="bump text-xl font-bold text-emerald-300 mt-1">{money(stats.paid)}</div></div><div className="rounded-xl bg-[#132540] border border-amber-500/40 shadow-md shadow-black/30 p-4"><div className="text-sm text-slate-400">{t.unpaidTotal}</div><div key={stats.unpaid} className="bump text-xl font-bold text-amber-300 mt-1">{money(stats.unpaid)}</div></div></div>}{Filters({ov:true})}{List({list:filter(data)})}</div>}
+   {tab==='rooms'&&okK.includes('room')&&<div className="panel">{SpaceView({kind:'room'})}</div>}
+   {tab==='sections'&&okK.includes('sec')&&<div className="panel">{SpaceView({kind:'sec'})}</div>}
+   {tab==='eco'&&okK.includes('eco')&&<div className="panel">{EcoView()}</div>}
+    {tab==='cinema'&&okK.includes('cin')&&<div className="panel">{SpaceView({kind:'cin'})}</div>}
+   {tab==='tables'&&okK.includes('tbl')&&<div className="panel">{TablesView()}</div>}
+   {tab==='log'&&<div className="panel">{LogView()}</div>}
+   {tab==='fin'&&can('canViewFinancials')&&<div className="panel">{FinView()}</div>}
+   {tab==='admin'&&adm&&<div className="panel"><h2 className='text-lg font-semibold text-white mb-3'>{t.adminPanel}</h2><AdminView t={t} toast={toast}/></div>}
+  </main>
+  <button disabled={!can('canAdd')} onClick={()=>setForm({})} className={`sm:hidden fixed bottom-5 z-40 w-14 h-14 rounded-full bg-[#2563EB] text-white shadow-lg shadow-blue-900/50 flex items-center justify-center ${ar?'left-5':'right-5'}`}><I n="plus" s={26}/></button>
+
+  {detail&&(()=>{const b=data.find(x=>x.id===detail.id);if(!b)return null;const s=sp(b.space),tb=isTbl(b),im=imgsOf(b);
+   const rows=tb?[[t.name,b.name],...(b.phone?[[t.phone,<span dir="ltr">{b.phone}</span>]]:[]),[t.space,<>{t.tables} · {pcsText(b)||'—'}</>],[t.date,fmtD(b.date)],[t.time,fmtT(b.start)],[t.cost,t.tblFree],[t.notes,b.req]]:[[t.name,b.name],[t.phone,<span dir="ltr">{b.phone}</span>],[t.space,<>{s.k==='room'?t.rooms:s.k==='eco'?t.eco:s.k==='cin'?t.cinema:s.k==='tbl'?t.tables:t.sections} · {s[lang]}</>],...(pcsOf(b).length?[[t.pcs,<span dir="ltr" className="leading-relaxed">{pcsText(b)} ({pcsOf(b).length})</span>]]:[]),[t.date,fmtD(b.date)],[t.start,fmtT(b.start)],[t.end,fmtT(b.end)],[t.dur,fmtDur(b.start,b.end)],...(can('canViewFinancials')?[[t.cost,money(cost(b))]]:[]),[t.payment,isPaid(b)?t.paid:t.unpaid],[t.type,t[b.type]],[t.req,b.req]];
+   return <Modal onClose={()=>setDetail(null)}><div className="flex items-center justify-between mb-4"><h3 className="font-bold text-white text-lg">{t.summary}</h3>{Badge({s:b.status,d:b.deleted})}</div>
+    <div className="mb-3 empty:hidden"><Countdown b={b} t={t} big cfg={settings}/></div>{b.status!=='cancelled'&&!b.deleted&&!tb&&<div className="mb-3 flex items-center gap-2"><span className="text-sm text-slate-400">{t.extend}</span>{ext(b,true)}</div>}<div className="divide-y divide-[#1E3A5F] rounded-xl bg-[#132540] border border-[#1E3A5F]">{rows.map(([l,v],i)=><div key={i} className="flex justify-between gap-4 px-4 py-2.5 text-sm"><span className="text-slate-400 shrink-0">{l}</span><span className="text-white text-end whitespace-pre-line break-words min-w-0">{v}</span></div>)}</div>
+    {im.length>0&&<div className="mt-3 rounded-xl bg-[#132540] border border-[#1E3A5F] p-3"><div className="text-sm text-slate-400 mb-2 flex items-center gap-1.5"><I n="image" s={14}/>{t.images} ({im.length})</div><Thumbs list={im} size="w-20 h-20" onOpen={setZoom} t={t}/></div>}
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-3">{b.deleted?<span/>:StatusBtns({b})}
+     <div className="flex gap-2">{!b.deleted&&!tb&&<button onClick={()=>togglePaid(b)} className={`px-3 py-2 rounded-xl border text-sm ${isPaid(b)?SC.emerald:SC.amber}`}>{isPaid(b)?t.paid:t.unpaid}</button>}{b.phone&&<button onClick={()=>copy(b)} className="px-3 py-2 rounded-xl border border-[#1E3A5F] text-sm hover:bg-[#1E3A5F] flex items-center gap-1.5"><I n="copy"/>{copied===b.id?t.copied:t.copy}</button>}
+     {!b.deleted&&<><button disabled={!canEdit} onClick={()=>{setForm(b);setDetail(null)}} className="px-3 py-2 rounded-xl border border-[#1E3A5F] text-sm hover:bg-[#1E3A5F] flex items-center gap-1.5"><I n="edit"/></button>
+     <button disabled={!can('canDelete')} onClick={e=>del(b.id,e)} className="px-3 py-2 rounded-xl border border-rose-500/40 text-rose-300 text-sm hover:bg-rose-500/10 flex items-center gap-1.5"><I n="trash"/>{t.del}</button></>}</div></div>
+    <button onClick={()=>setDetail(null)} className="mt-4 w-full py-2 rounded-xl bg-[#1E3A5F] text-sm">{t.cancel}</button></Modal>})()}
+
+  {selIds.length>0&&<div className="fixed bottom-24 sm:bottom-4 inset-x-3 z-40 flex justify-center pointer-events-none"><div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-2xl bg-[#0F1D32] border border-sky-400/60 shadow-2xl shadow-sky-900/40 px-4 py-3"><span className="px-2.5 py-1 rounded-full bg-[#2563EB] text-white text-sm font-semibold">{selIds.length} {t.selected}</span><button disabled={!can('canComplete')} onClick={bulkDone} className="px-3 py-2 rounded-xl border text-sm flex items-center gap-1.5 bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25"><I n="check"/>{t.markDone}</button><button disabled={!can('canDelete')} onClick={bulkDel} className="px-3 py-2 rounded-xl border text-sm flex items-center gap-1.5 bg-rose-500/15 text-rose-300 border-rose-500/40 hover:bg-rose-500/25"><I n="trash"/>{t.delSel}</button><button onClick={()=>setSelIds([])} className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-[#1E3A5F]" title={t.clear}><I n="x"/></button></div></div>}
+  {dlg&&<Modal onClose={()=>setDlg(null)} w="max-w-sm"><p className="text-white mb-5">{dlg.msg}</p><div className="flex gap-2"><button onClick={()=>{dlg.fn();setDlg(null)}} className="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold">{dlg.ok}</button><button onClick={()=>setDlg(null)} className="px-5 py-2.5 rounded-xl bg-[#1E3A5F] text-sm">{t.cancel}</button></div></Modal>}
+  {showRates&&<Modal onClose={()=>setShowRates(false)} w="max-w-lg"><h3 className="font-bold text-white text-lg mb-4 flex items-center gap-2"><I n="gear" s={20}/>{t.settings}</h3>{adm&&<><h4 className="text-sm font-semibold text-sky-300 mb-1">{t.rates} ({t.iqd})</h4><p className="text-xs text-slate-500 mb-3">{t.rateNote}</p>{[['room',t.rooms],['sec',t.sections],['eco',t.eco],['cin',t.cinema]].map(([k,l])=><label key={k} className="block text-xs text-slate-400 mb-3">{l}<input type="number" min="0" step="500" dir="ltr" value={rates[k]} onChange={e=>setRates(r=>({...r,[k]:Math.max(0,+e.target.value||0)}))} className="w-full mt-1 bg-[#132540] border border-[#1E3A5F] rounded-xl px-3 py-2.5 text-white"/></label>)}</>}<h4 className="text-sm font-semibold text-sky-300 mt-5 mb-2">{t.timerAlerts}</h4>
+  <label className="block text-xs text-slate-400 mb-2">{t.warnMin}<input type="number" min="1" max="60" dir="ltr" value={settings.warnMin} onChange={e=>setSettings(s=>({...s,warnMin:Math.min(60,Math.max(1,+e.target.value||1))}))} className="w-full mt-1 bg-[#132540] border border-[#1E3A5F] rounded-xl px-3 py-2.5 text-white"/></label>
+  {tog('visual',t.visualAlert)}{tog('sound',t.soundAlert)}
+   <h4 className="text-sm font-semibold text-sky-300 mt-5 mb-2">{t.nHead}</h4><div className="rounded-xl border border-[#1E3A5F] bg-[#132540] px-3 py-2.5 text-sm text-slate-200"><p className="text-xs text-slate-400 mb-2">{np==='granted'?t.nOn:np==='denied'?t.nDenied:np==='unsupported'?t.nUnsup:t.nHint}</p>{np==='default'&&<button onClick={enableNotif} className="opt flex items-center gap-1.5 px-3 py-2 rounded-xl border border-sky-500/50 bg-sky-500/10 text-sky-200 text-sm"><I n="bell" s={14}/>{t.nEnable}</button>}{np==='granted'&&<button onClick={testNotif} className="opt flex items-center gap-1.5 px-3 py-2 rounded-xl border border-sky-500/50 bg-sky-500/10 text-sky-200 text-sm"><I n="bell" s={14}/>{t.nTest}</button>}
+   {np!=='denied'&&<div className={`mt-3 rounded-lg border px-3 py-2 text-xs ${pushSt==='on'?SC.emerald:pushSt==='off'?'border-[#1E3A5F] text-slate-300':SC.amber}`}>{pushSt==='on'?t.pOn:pushSt==='noserver'?t.pNoServer:pushSt==='unsupported'?t.pUnsup:pushSt==='error'?t.pErr:t.pOff}</div>}
+   <div className="flex flex-wrap gap-2 mt-2">{np==='granted'&&pushSt!=='on'&&pushSt!=='unsupported'&&<button onClick={()=>syncPush(true)} className="opt flex items-center gap-1.5 px-3 py-2 rounded-xl border border-sky-500/50 bg-sky-500/10 text-sky-200 text-sm"><I n="bell" s={14}/>{t.pEnable}</button>}{pushSt==='on'&&<button onClick={testPush} className="opt flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-500/50 bg-emerald-500/10 text-emerald-200 text-sm"><I n="bell" s={14}/>{t.pTest}</button>}</div></div>
+  <h4 className="text-sm font-semibold text-sky-300 mt-5 mb-2">{t.display}</h4>{tog('compact',t.compactView)}
+  <h4 className="text-sm font-semibold text-sky-300 mt-5 mb-2">{t.backup}</h4>
+  <div className="grid sm:grid-cols-2 gap-2"><button onClick={exportBackup} className="opt flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-sky-500/50 bg-sky-500/10 text-sky-200 text-sm"><I n="down"/>{t.exportB}</button>{adm&&<label className="opt flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-sky-500/50 bg-sky-500/10 text-sky-200 text-sm cursor-pointer"><I n="up"/>{t.importB}<input type="file" accept=".json,application/json" onChange={onImport} className="hidden"/></label>}</div>
+  {adm&&<div className="grid sm:grid-cols-2 gap-2 mt-2"><button onClick={()=>{setShowRates(false);setDlg({msg:t.confirmReset,ok:t.reset,fn:()=>{setData([...seed(),...hist()]);setSel(null);setSelIds([])}})}} className="opt flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-[#1E3A5F] text-slate-300 text-sm"><I n="reset"/>{t.reset}</button><button onClick={()=>{setShowRates(false);setDlg({msg:t.confirmClear,ok:t.clearAll,fn:()=>{setData([]);setRates(DR);setSettings(DEFS);setSelIds([]);setSel(null);try{localStorage.setItem(KEY,'[]');localStorage.setItem(MK,'1');localStorage.setItem(HK,'1')}catch(err){}}})}} className="opt flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-300 text-sm"><I n="trash"/>{t.clearAll}</button></div>}
+  {msg&&<p className="mt-3 text-sm text-sky-300">{msg}</p>}
+  <button onClick={()=>setShowRates(false)} className="mt-5 w-full py-2.5 rounded-xl bg-[#2563EB] text-white font-semibold">{t.save}</button></Modal>}
+  <div className={`drawer-wrap ${menu?'open':''}`}><div className='drawer-bg' onClick={()=>setMenu(false)}/><aside className='drawer' aria-hidden={!menu}><div className='flex items-center justify-between mb-4'><div className='flex items-center gap-2 text-white font-bold'><div className='w-8 h-8 rounded-lg bg-gradient-to-br from-[#2563EB] to-[#38BDF8] flex items-center justify-center'><I n='monitor' s={16}/></div>{t.menu}</div><button onClick={()=>setMenu(false)} className='opt p-2 rounded-lg text-slate-400 hover:text-white hover:bg-[#1E3A5F]'><I n='x'/></button></div>{[['overview','grid',t.board],['log','list',t.log],...(can('canViewFinancials')?[['fin','cal',t.fin]]:[]),...(adm?[['admin','user',t.adminPanel]]:[])].map(([id,ic,l],i)=><button key={id} tabIndex={menu?0:-1} onClick={()=>{setTab(id);setMenu(false)}} style={{transitionDelay:menu?(70+i*55)+'ms':'0ms'}} className={`drawer-item w-full flex items-center gap-3 px-3 py-3 mb-1.5 rounded-xl border text-sm ${(id==='overview'?!['log','fin','admin'].includes(tab):tab===id)?'border-sky-400/70 bg-[#2563EB]/20 text-sky-100':'border-transparent text-slate-300 hover:bg-[#132540] hover:border-[#1E3A5F]'}`}><I n={ic} s={18}/><span className='flex-1 text-start'>{l}</span><span className={ar?'rotate-180':''}><I n='chev' s={14}/></span></button>)}<div className='mt-4 flex items-center gap-2 px-3 py-2 rounded-xl border border-[#1E3A5F] bg-[#132540] text-sm text-slate-200'><I n='user' s={16}/><span className='flex-1 truncate'><span dir='ltr'>{me.username}</span><span className='text-xs text-slate-400'> · {adm?t.roleAdmin:t.roleOperator}</span></span><button onClick={()=>{setMenu(false);onLogout()}} className='opt px-2.5 py-1 rounded-lg border border-rose-500/40 text-rose-300 text-xs'>{t.logout}</button></div><div className='mt-2 px-3 py-2 rounded-xl border border-[#1E3A5F] bg-[#132540]'><div className='text-[11px] text-slate-400 mb-1'>{t.workspace}</div>{adm?<><select value={me.section} onChange={e=>{setMenu(false);onSwitch(e.target.value)}} dir='ltr' className='w-full bg-[#0F1D32] border border-[#1E3A5F] rounded-lg px-2 py-1.5 text-sm text-white'>{[...new Set([me.section,...secs])].map(s=><option key={s} value={s}>{s}</option>)}</select><div className='flex gap-2 mt-2'><input value={newSec} onChange={e=>setNewSec(e.target.value)} dir='ltr' placeholder={t.newSecPh} className='min-w-0 flex-1 bg-[#0F1D32] border border-[#1E3A5F] rounded-lg px-2 py-1.5 text-sm text-white'/><button onClick={()=>{const n=newSec.trim();if(!/^[a-zA-Z0-9_-]{2,24}$/.test(n)){toast(t.err_badSection,'cancelled');return}setMenu(false);setNewSec('');onSwitch(n)}} className='opt px-2.5 py-1.5 rounded-lg border border-sky-500/50 bg-sky-500/10 text-sky-200 text-xs'>{t.openBtn}</button></div></>:<b dir='ltr' className='text-sm text-sky-200 font-mono'>{me.section}</b>}</div>{store()&&!store().mock&&window.cafeApi.newWindow&&<button onClick={()=>window.cafeApi.newWindow()} className='opt w-full mt-2 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-sky-500/50 bg-sky-500/10 text-sky-200 text-xs'><I n='plus' s={14}/>{t.newWin}</button>}<div className='mt-5 pt-4 border-t border-[#1E3A5F]'><div className={`flex items-center gap-2 text-xs mb-2 px-3 py-2 rounded-xl border ${savedCls}`}><I n='check' s={14}/><span className='flex-1'>{savedTxt}</span><bdi dir='ltr' className='font-mono opacity-80'>{new Date(saveInfo.at).toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'})}</bdi></div><div className='text-[11px] text-slate-500 mb-3'>{store()&&!store().mock?t.fileStore:t.browserStore}</div><div className='grid gap-2'><button onClick={()=>{setMenu(false);exportBackup()}} className='opt flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-sky-500/50 bg-sky-500/10 text-sky-200 text-sm'><I n='down'/>{t.exportB}</button>{adm&&<label className='opt flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-sky-500/50 bg-sky-500/10 text-sky-200 text-sm cursor-pointer'><I n='up'/>{t.importB}<input type='file' accept='.json,application/json' onChange={e=>{setMenu(false);onImport(e)}} className='hidden'/></label>}</div></div></aside></div>
+ {alerts.length>0&&<div className="fixed inset-x-0 top-0 z-[70] flex flex-col items-center gap-2 px-3 pointer-events-none" style={{paddingTop:'max(env(safe-area-inset-top,0px),10px)'}}>{alerts.map(x=><button key={x.id} onClick={()=>openAlert(x)} className="toast pointer-events-auto w-full max-w-md text-start rounded-2xl border border-amber-400/60 bg-[#0F1D32]/95 px-4 py-3 shadow-2xl shadow-black/60"><div className="flex items-center gap-2 text-amber-300 font-semibold text-sm"><I n="bell" s={16}/>{x.title}</div><div className="mt-1 text-slate-200 text-xs whitespace-pre-line">{x.body}</div></button>)}</div>}
+  {toasts.length>0&&<div className="fixed top-28 inset-x-0 z-[60] flex flex-col items-center gap-2 pointer-events-none">{toasts.map(x=><div key={x.id} className={`toast ${x.out?'out':''} flex items-center gap-2 rounded-xl border ${x.k==='pending'?'border-amber-400/40 text-amber-200':x.k==='cancelled'?'border-rose-400/40 text-rose-200':'border-emerald-400/30 text-emerald-200'} bg-[#0F1D32]/95 px-4 py-2.5 text-sm shadow-xl shadow-black/40`}><I n={x.k&&ST[x.k]?ST[x.k].i:'check'} s={14}/>{x.m}</div>)}</div>}
+  {zoom&&<Lightbox src={zoom} t={t} onClose={()=>setZoom(null)}/>}
+  {form&&okK.length>0&&<Form ok={okK} rates={rates} key={form.id||'new'} init={form} t={t} lang={lang} data={data} onClose={()=>setForm(null)} onSave={b=>{if(b.id?!canEdit:!can('canAdd')){setForm(null);return deny()}toast(t.tSaved);setData(d=>b.id?d.map(x=>x.id===b.id?b:x):[...d,{...b,id:Date.now()}]);setForm(null)}}/>}
+ </div>}
+
+const L=({l,children})=><label className="block text-xs text-slate-400 mb-1">{l}{children}</label>;
+function Form({init,t,lang,data,rates,ok,onClose,onSave}){
+ const SPACES=SPALL.filter(s=>!ok||ok.includes(s.k)),dsp=(SPACES[0]||SPALL[0]).id; /* space selector only offers permitted spaces */
+ LG=lang;
+ const[f,setF]=useState({name:'',phone:'',space:dsp,date:today(),start:kindOf(init.space||dsp)==='tbl'&&!init.start?nowHM():'16:00',end:'18:00',type:'regular',req:'',status:'pending',...init,pcs:!solo(kindOf(init.space||dsp))?pcsOf(init):undefined});
+ const[err,setErr]=useState('');
+ const set=(k,v)=>setF(p=>({...p,[k]:v}));
+ const rng=(a,b)=>{const s=mins(a);let e=mins(b);if(e<=s)e+=1440;return[s,e]};
+ const hit=b=>{if(kindOf(f.space)==='tbl')return b.space===f.space&&b.date===f.date&&b.id!==f.id&&!b.deleted&&b.status==='pending'&&f.status!=='cancelled';if(b.space!==f.space||b.date!==f.date||b.id===f.id||b.status==='cancelled'||b.deleted||f.status==='cancelled'||!f.start||!f.end||f.start===f.end)return false;const[s,e]=rng(f.start,f.end),[bs,be]=rng(b.start,b.end);return s<be&&bs<e};
+ const kk=kindOf(f.space),tb=kk==='tbl';
+ const N=kk==='sec'?5:tb?TBLN:32;
+ const taken=!solo(kk)?data.filter(hit).flatMap(b=>pcsOf(b).length?pcsOf(b):[1,2,3,4,5]):[];
+ const[ovr,setOvr]=useState(false),[busy,setBusy]=useState(false),[zoom,setZoom]=useState(null);
+ const imgs=imgsOf(f);
+ const addImgs=async e=>{const fs=Array.from((e.target&&e.target.files)||[]);e.target.value='';if(!fs.length)return;const room=IMGMAX-imgs.length;if(room<=0)return setErr(t.imgMax.replace('{n}',IMGMAX));setBusy(true);setErr('');const out=[];let bad=0;for(const x of fs.slice(0,room)){try{out.push(await compressImg(x))}catch(er){bad++}}setF(p=>({...p,imgs:[...imgsOf(p),...out].slice(0,IMGMAX)}));setBusy(false);if(bad)setErr(t.imgErr);else if(fs.length>room)setErr(t.imgMax.replace('{n}',IMGMAX))};
+ const conflicts=data.filter(hit).map(b=>({b,shared:solo(kk)?[]:(pcsOf(b).length?pcsOf(b):Array.from({length:N},(_,i)=>i+1)).filter(n=>(f.pcs||[]).includes(n))})).filter(c=>solo(kk)||c.shared.length>0);
+ useEffect(()=>{setOvr(false)},[conflicts.map(c=>c.b.id).join()]);
+ const submit=()=>{
+  if(busy)return;
+  if(!SPACES.some(s=>s.id===f.space))return setErr(t.noPerm);
+  const im=imgsOf(f),imv=im.length?im:undefined;
+  if(tb){if(!f.name.trim()||!(f.pcs||[]).length)return setErr(t.invalidTbl);if(conflicts.length&&!ovr)return setErr(t.overrideNeeded);
+   if(!f.date||!/^\d{2}:\d{2}$/.test(f.start||''))return setErr(t.invalidTbl);const st=f.start,dt=f.date;
+   return onSave({...f,pc:undefined,name:f.name.trim(),phone:'',type:'regular',date:dt,start:st,end:st,paid:undefined,imgs:imv})}
+  if(!f.name.trim()||!f.phone.trim()||!f.start||!f.end||f.start===f.end||(!solo(kindOf(f.space))&&!(f.pcs||[]).length))return setErr(t.invalid);
+  const s=mins(f.start),e=mins(f.end)<=s?mins(f.end)+1440:mins(f.end);
+  const clash=data.some(b=>b.id!==f.id&&b.space===f.space&&(solo(kindOf(f.space))||!pcsOf(b).length||pcsOf(b).some(n=>(f.pcs||[]).includes(n)))&&b.date===f.date&&b.status!=='cancelled'&&!b.deleted&&f.status!=='cancelled'&&s<(mins(b.end)<=mins(b.start)?mins(b.end)+1440:mins(b.end))&&mins(b.start)<e);
+  if(conflicts.length&&!ovr)return setErr(t.overrideNeeded);
+  onSave({...f,pc:undefined,name:f.name.trim(),phone:f.phone.trim(),imgs:imv})};
+ const inp="w-full bg-[#132540] border border-[#1E3A5F] rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-sky-400";
+
+ return <Modal onClose={onClose}><h3 className="font-bold text-white text-lg mb-4">{f.id?t.editB:t.newB}</h3>
+  <div className="grid grid-cols-2 gap-3">
+   <div className="col-span-2"><L l={t.name}><input className={inp+' mt-1'} value={f.name} onChange={e=>set('name',e.target.value)}/></L></div>
+   {!tb&&<div className="col-span-2"><L l={t.phone}><input dir="ltr" className={inp+' mt-1'} value={f.phone} onChange={e=>set('phone',e.target.value)}/></L></div>}
+   <div className="col-span-2"><L l={t.space}><select className={inp+' mt-1'} value={f.space} onChange={e=>setF(p=>({...p,space:e.target.value,pcs:solo(kindOf(e.target.value))?undefined:(kindOf(e.target.value)===kindOf(p.space)&&p.pcs?p.pcs:[])}))}>
+     {[['room',t.rooms],['sec',t.sections],['eco',t.eco],['cin',t.cinema],['tbl',t.tables]].filter(([k])=>SPACES.some(s=>s.k===k)).map(([k,l])=><optgroup key={k} label={l}>{SPACES.filter(s=>s.k===k).map(s=><option key={s.id} value={s.id}>{s[lang]}</option>)}</optgroup>)}</select></L></div>{tb&&<div className="col-span-2"><div className="flex items-center justify-between text-xs text-slate-400 mb-1"><span>{t.tables} ({(f.pcs||[]).length}){(f.pcs||[]).length?': '+(f.pcs||[]).join(lang==='ar'?'، ':', '):''}</span><span className="flex gap-3"><button type="button" className="text-sky-300 underline" onClick={()=>set('pcs',Array.from({length:TBLN},(_,i)=>i+1).filter(n=>!taken.includes(n)))}>{t.selectAll}</button><button type="button" className="text-sky-300 underline" onClick={()=>set('pcs',[])}>{t.clear}</button></span></div><div className="grid grid-cols-5 sm:grid-cols-9 gap-1.5">{Array.from({length:TBLN},(_,i)=>i+1).map(n=>{const on=(f.pcs||[]).includes(n),tk=taken.includes(n);return <button key={n} type="button" onClick={()=>set('pcs',on?(f.pcs||[]).filter(x=>x!==n):[...(f.pcs||[]),n].sort((a,b)=>a-b))} className={`opt py-1.5 rounded-md border text-xs font-semibold ${on?'bg-[#2563EB] border-sky-300 text-white glow':tk?'border-rose-500/60 text-rose-300 bg-rose-500/10':'bg-[#132540] border-[#1E3A5F] text-slate-300 hover:border-sky-500'}`}>{n}</button>})}</div></div>}{!solo(kk)&&!tb&&<div className="col-span-2"><div className="flex items-center justify-between text-xs text-slate-400 mb-1"><span>{kindOf(f.space)==='sec'?'VIP ':''}{t.pcs} ({(f.pcs||[]).length})</span><span className="flex gap-3"><button type="button" className="text-sky-300 underline" onClick={()=>set('pcs',Array.from({length:N},(_,i)=>i+1).filter(n=>!taken.includes(n)))}>{t.selectAll}</button><button type="button" className="text-sky-300 underline" onClick={()=>set('pcs',[])}>{t.clear}</button></span></div><div className={`grid ${N===5?'grid-cols-5':'grid-cols-8'} gap-1.5`}>{Array.from({length:N},(_,i)=>i+1).map(n=>{const on=(f.pcs||[]).includes(n),tk=taken.includes(n);return <button key={n} type="button" onClick={()=>set('pcs',on?f.pcs.filter(x=>x!==n):[...(f.pcs||[]),n].sort((a,b)=>a-b))} className={`opt py-1.5 rounded-md border text-[11px] font-semibold ${on?'bg-[#2563EB] border-sky-300 text-white glow':tk?'border-rose-500/60 text-rose-300 bg-rose-500/10':'bg-[#132540] border-[#1E3A5F] text-slate-300 hover:border-sky-500'}`}>{String(n).padStart(2,'0')}</button>})}</div></div>}
+   {tb&&<><L l={t.date}><input type="date" className={inp+' mt-1'} value={f.date} onChange={e=>set('date',e.target.value)}/></L><L l={t.time}><input type="time" className={inp+' mt-1'} value={f.start} onChange={e=>set('start',e.target.value)}/></L></>}
+   {!tb&&<><div className="col-span-2"><L l={t.date}><input type="date" className={inp+' mt-1'} value={f.date} onChange={e=>set('date',e.target.value)}/></L></div>
+   <L l={t.start}><input type="time" className={inp+' mt-1'} value={f.start} onChange={e=>set('start',e.target.value)}/></L>
+   <L l={t.end}><input type="time" className={inp+' mt-1'} value={f.end} onChange={e=>set('end',e.target.value)}/></L>
+   <div className="col-span-2"><L l={t.type}><select className={inp+' mt-1'} value={f.type} onChange={e=>set('type',e.target.value)}>{['regular','vip','group'].map(k=><option key={k} value={k}>{t[k]}</option>)}</select></L></div></>}
+   <div className="col-span-2"><L l={tb?t.notes:t.req}><textarea rows="3" className={inp+' mt-1'} value={f.req} onChange={e=>set('req',e.target.value)}/></L></div>
+   <div className="col-span-2"><div className="flex items-center justify-between text-xs text-slate-400 mb-1"><span className="flex items-center gap-1.5"><I n="image" s={14}/>{t.images} ({imgs.length}/{IMGMAX})</span>{busy&&<span className="text-sky-300">{t.imgBusy}</span>}</div>
+    <div className="flex flex-wrap gap-2">{imgs.map((src,i)=><div key={i} className="relative w-16 h-16"><button type="button" title={t.imgOpen} onClick={()=>setZoom(src)} className="thumb w-16 h-16 rounded-lg overflow-hidden border border-[#2A4A75] hover:border-sky-400 bg-[#0F1D32]"><img src={src} alt=""/></button><button type="button" aria-label={t.imgRemove} title={t.imgRemove} onClick={()=>setF(p=>({...p,imgs:imgsOf(p).filter((_,j)=>j!==i)}))} className="absolute -top-2 -end-2 w-6 h-6 rounded-full bg-rose-600 border border-[#0F1D32] text-white flex items-center justify-center"><I n="x" s={12}/></button></div>)}
+     {imgs.length<IMGMAX&&<><label className={`opt w-16 h-16 rounded-lg border border-dashed border-sky-500/60 bg-sky-500/5 text-sky-300 flex flex-col items-center justify-center gap-0.5 text-[10px] cursor-pointer hover:bg-sky-500/10 ${busy?'opacity-50 pointer-events-none':''}`}><I n="image" s={18}/>{t.addImg}<input type="file" accept="image/*" multiple onChange={addImgs} className="hidden"/></label>
+     <label className={`opt w-16 h-16 rounded-lg border border-dashed border-sky-500/60 bg-sky-500/5 text-sky-300 flex flex-col items-center justify-center gap-0.5 text-[10px] cursor-pointer hover:bg-sky-500/10 ${busy?'opacity-50 pointer-events-none':''}`}><I n="camera" s={18}/>{t.camera}<input type="file" accept="image/*" capture="environment" onChange={addImgs} className="hidden"/></label></>}</div>
+    <p className="text-[11px] text-slate-500 mt-1">{t.imgHint.replace('{n}',IMGMAX)}</p></div>
+   <div className="col-span-2"><L l="">{''}</L><div className="flex gap-2">{Object.keys(ST).map(s=><button key={s} type="button" onClick={()=>setF(p=>({...p,status:s,paid:s==='done'?true:p.paid}))} className={`flex-1 py-2 rounded-xl border text-xs ${f.status===s?SC[ST[s].c]:'border-[#1E3A5F] text-slate-400'}`}>{t[s]}</button>)}</div></div></div>
+  {!tb&&<div className="mt-3 flex items-center justify-between rounded-xl bg-[#132540] border border-[#1E3A5F] px-3 py-2.5 text-sm"><span className="text-slate-400">{t.cost}: <b className="text-white">{Math.round((rates[kindOf(f.space)]||0)*(f.start&&f.end&&f.start!==f.end?durM(f.start,f.end):0)/60*(!solo(kindOf(f.space))?(f.pcs||[]).length:1)).toLocaleString(lang==='ar'?'ar-IQ':'en-GB')} {t.iqd}</b></span><button type="button" onClick={()=>set('paid',!(f.paid??f.status==='done'))} className={`px-3 py-1 rounded-lg border text-xs ${(f.paid??f.status==='done')?SC.emerald:SC.amber}`}>{(f.paid??f.status==='done')?t.paid:t.unpaid}</button></div>}
+  {conflicts.length>0&&<div className="mt-3 rounded-xl border border-amber-500/50 bg-amber-500/10 p-3 text-sm text-amber-200"><div className="font-semibold mb-1.5">⚠ {t.conflictTitle}</div><ul className="space-y-1">{conflicts.map(({b,shared})=><li key={b.id}>• <b>{SPACES.find(s=>s.id===b.space)[lang]}{shared.length?' | '+shared.map(n=>pcLabel(n,kk)).join(', '):''}</b> — {b.name} (<bdi dir="ltr">{b.start} – {b.end}</bdi>)</li>)}</ul><label className="mt-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={ovr} onChange={e=>setOvr(e.target.checked)} className="w-4 h-4 accent-amber-400"/>{t.override}</label><div className="text-xs text-amber-300/80 mt-1">{t.conflictHint}</div></div>}
+  {err&&<p className="mt-3 text-sm text-rose-300">{err}</p>}
+  <div className="mt-5 flex gap-2"><button onClick={submit} disabled={busy} className="flex-1 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-500 text-white font-semibold">{t.save}</button><button onClick={onClose} className="px-5 py-2.5 rounded-xl bg-[#1E3A5F] text-sm">{t.cancel}</button></div>
+  {zoom&&<Lightbox src={zoom} t={t} onClose={()=>setZoom(null)}/>}</Modal>}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Root/>);
+</script></body></html>
