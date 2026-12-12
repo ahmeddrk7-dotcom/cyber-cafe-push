@@ -75,16 +75,16 @@ const arr = x => Array.isArray(x) ? x : (x && typeof x === 'object' ? Object.val
 const hashOf = ep => crypto.createHash('sha256').update(String(ep)).digest('hex').slice(0, 32);
 const pcsOf = b => Array.isArray(b.pcs) ? b.pcs : (b.pc ? [b.pc] : []);
 
-function lineFor(b) {
+function lineFor(b, by) {
   const sp = SPACES[b.space] || ['', String(b.space || '')], tl = pcsOf(b), tb = kindOf(b.space) === 'tbl';
   const tables = tb && tl.length ? ' · ' + (tl.length > 1 ? 'طاولات ' : 'طاولة ') + tl.join(', ') + ' / ' + (tl.length > 1 ? 'Tables ' : 'Table ') + tl.join(', ') : '';
   const when = b.start ? '  ·  ' + (tb && b.date ? b.date + ' ' : '') + b.start : '';
-  return sp[0] + ' / ' + sp[1] + tables + '\nالعميل / Customer: ' + (b.name || '-') + when;
+  return sp[0] + ' / ' + sp[1] + tables + '\nالعميل / Customer: ' + (b.name || '-') + when + (by ? '\nأضافه / Added by: ' + by : '');
 }
-function messageFor(list) {
-  if (list.length === 1) return { title: NTITLE, body: lineFor(list[0]), tag: 'cafe-b-' + list[0].id, type: 'booking', url: './' };
+function messageFor(list, by) {
+  if (list.length === 1) return { title: NTITLE, body: lineFor(list[0], by), tag: 'cafe-b-' + list[0].id, type: 'booking', url: './' };
   if (list.length > 3) return { title: NTITLE, body: list.length + ' حجوزات جديدة / ' + list.length + ' new bookings', tag: 'cafe-b-' + Date.now(), type: 'booking', url: './' };
-  return { title: NTITLE, body: list.map(lineFor).join('\n\n'), tag: 'cafe-b-' + Date.now(), type: 'booking', url: './' };
+  return { title: NTITLE, body: list.map(b => lineFor(b, by)).join('\n\n'), tag: 'cafe-b-' + Date.now(), type: 'booking', url: './' };
 }
 
 /* send to every saved device of the given users; dead subscriptions (404/410) are removed */
@@ -168,7 +168,7 @@ exports.handler = async event => {
       const kmap = new Map(targets);
       const sent = await sendTo([...kmap.keys()], tuid => {
         const ok = kmap.get(tuid), list = fresh.filter(b => ok.includes(kindOf(b.space)));
-        return list.length ? messageFor(list) : null;
+        return list.length ? messageFor(list, String(me.username || '').slice(0, 40)) : null;
       }, typeof body.exclude === 'string' ? body.exclude : null);
       return reply(200, { ok: true, sent });
     }
